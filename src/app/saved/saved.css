@@ -1,0 +1,55 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.scard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.stop {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.sname { font-weight: 700; }
+.smeta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.srow {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.sactions {
+  margin-top: 0.2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+}
+.empty .big {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.empty p {
+  margin: 0 0 0.6rem;
+}

@@ -1,0 +1,53 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" routerLink="scan">
+        <span class="logo-icon" aria-hidden="true">🔎</span>
+        <span>LabelLens</span>
+        <span class="logo-tag">{{ 'nav.logoTag' | t }}</span>
+      </a>
+      <nav class="tabs" aria-label="Primary">
+        <a routerLink="scan" routerLinkActive="on">{{ 'nav.scan' | t }}</a>
+        <a routerLink="foods" routerLinkActive="on">{{ 'nav.foods' | t }}</a>
+        <a routerLink="myths" routerLinkActive="on">{{ 'nav.myths' | t }}</a>
+        <a routerLink="saved" routerLinkActive="on">{{ 'nav.saved' | t }}</a>
+      </nav>
+      <label class="lang-switch">
+        <span class="lang-icon" aria-hidden="true">🌐</span>
+        <select
+          (change)="onLangChange($event)"
+          [attr.aria-label]="'langSwitch' | t"
+        >
+          @for (l of languages; track l.code) {
+            <option [value]="l.code" [selected]="i18n.lang()===l.code">{{ l.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">{{ 'nav.footer' | t }}</footer>
+
+  <nav class="bottomnav" aria-label="Primary">
+    <a routerLink="scan" routerLinkActive="on">
+      <span class="ic" aria-hidden="true">🏷️</span>
+      {{ 'nav.scan' | t }}
+    </a>
+    <a routerLink="foods" routerLinkActive="on">
+      <span class="ic" aria-hidden="true">🥕</span>
+      {{ 'nav.foods' | t }}
+    </a>
+    <a routerLink="myths" routerLinkActive="on">
+      <span class="ic" aria-hidden="true">💡</span>
+      {{ 'nav.myths' | t }}
+    </a>
+    <a routerLink="saved" routerLinkActive="on">
+      <span class="ic" aria-hidden="true">⭐</span>
+      {{ 'nav.saved' | t }}
+    </a>
+  </nav>
+</div>

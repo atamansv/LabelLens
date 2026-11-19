@@ -1,0 +1,50 @@
+<section class="hero">
+  <h1>{{ 'foods.heroTitle' | t }}</h1>
+  <p class="sub">{{ 'foods.heroSub' | t }}</p>
+</section>
+
+<div class="tools">
+  <input
+    [value]="q()"
+    (input)="onSearchInput($event)"
+    [placeholder]="'foods.searchPlaceholder' | t"
+    [attr.aria-label]="'foods.searchPlaceholder' | t"
+  />
+  <select [value]="cat()" (change)="onCatChange($event)" aria-label="Filter by category">
+    @for (c of cats; track c) {
+      <option [value]="c">{{ catOf(c) }}</option>
+    }
+  </select>
+</div>
+
+<div class="grid">
+  @for (f of list(); track f.id) {
+    <article class="card fcard">
+      <div class="fcard-top">
+        <div>
+          <span class="cat">{{ catOf(f.cat) }}</span>
+          <h3>{{ nameOf(f) }}</h3>
+        </div>
+        @if (verdicts().get(f.id); as v) {
+          <span class="badge" [ngClass]="v.overall">{{ v.headline }}</span>
+        }
+      </div>
+      @if (verdicts().get(f.id); as v) {
+        <div class="dots" aria-hidden="true">
+          @for (r of v.rows; track r.label) {
+            <span class="dot" [ngClass]="r.light" [title]="r.label + ': ' + r.value"></span>
+          }
+        </div>
+      }
+      <p class="fnote">{{ noteOf(f) }}</p>
+      <p class="ftip">{{ tipOf(f) }}</p>
+      <div class="factions">
+        <button class="small" (click)="send(f)">{{ 'foods.openScanner' | t }}</button>
+      </div>
+    </article>
+  }
+</div>
+
+@if (list().length === 0) {
+  <p class="empty">{{ 'foods.noMatch' | t }}</p>
+}

@@ -1,0 +1,44 @@
+.hero { margin-bottom: 1rem; }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mcard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.mtop {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.mcard h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.mtag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mtag.myth {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.mtag.half {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.mfact {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

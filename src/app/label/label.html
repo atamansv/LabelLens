@@ -1,0 +1,194 @@
+<section class="hero">
+  <h1>{{ 'scanner.heroTitle' | t }}</h1>
+  <p class="sub">{{ 'scanner.heroSub' | t }}</p>
+</section>
+
+<div class="card formcard">
+  <div class="form-top">
+    <div class="name-wrap">
+      <input
+        [value]="name()"
+        (input)="onNameInput($event)"
+        name="pname"
+        [placeholder]="'scanner.namePlaceholder' | t"
+        [attr.aria-label]="'scanner.namePlaceholder' | t"
+        autocomplete="off"
+        (focus)="onNameFocus()"
+        (blur)="onNameBlur()"
+        (keydown)="onNameKeydown($event)"
+      />
+      @if (
+        suggestions().length > 0 ||
+        loadingSearch() ||
+        searchState() === 'empty' ||
+        searchState() === 'error'
+      ) {
+        <div class="suggestions" role="listbox">
+          @for (s of suggestions(); track s.key; let i = $index) {
+            <div
+              class="suggestion"
+              role="option"
+              [attr.aria-selected]="i === activeIdx()"
+              [class.active]="i === activeIdx()"
+              (mousedown)="$event.preventDefault()"
+              (click)="select(s)"
+            >
+              <span class="s-icon" aria-hidden="true">{{ s.icon === 'local' ? '🥕' : '🌐' }}</span>
+              <span class="s-text">
+                <span class="s-name">{{ s.label }}</span>
+                @if (s.sub) {
+                  <span class="s-sub">{{ s.sub }}</span>
+                }
+              </span>
+            </div>
+          }
+          @if (loadingSearch()) {
+            <div class="s-state">{{ 'scanner.searching' | t }}</div>
+          }
+          @if (!loadingSearch() && searchState() === 'empty') {
+            <div class="s-state">{{ 'scanner.noMatches' | t }}</div>
+          }
+          @if (!loadingSearch() && searchState() === 'error') {
+            <div class="s-state">{{ 'scanner.offUnreachable' | t }}</div>
+          }
+        </div>
+      }
+    </div>
+    <div class="segmented" role="group" [attr.aria-label]="'scanner.foodType' | t">
+      <button type="button" [class.on]="form() === 'solid'" (click)="form.set('solid')">
+        {{ 'scanner.solid' | t }}
+      </button>
+      <button type="button" [class.on]="form() === 'liquid'" (click)="form.set('liquid')">
+        {{ 'scanner.liquid' | t }}
+      </button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <label
+      >{{ 'scanner.lblEnergy' | t }}
+      <input
+        type="number"
+        min="0"
+        step="1"
+        [value]="kcal()"
+        (input)="onNumInput($event, (v) => kcal.set(v))"
+        name="kcal"
+      />
+    </label>
+    <label
+      >{{ 'scanner.lblSugar' | t }}
+      <input
+        type="number"
+        min="0"
+        step="0.1"
+        [value]="sugar()"
+        (input)="onNumInput($event, (v) => sugar.set(v))"
+        name="sugar"
+      />
+    </label>
+    <label
+      >{{ 'scanner.lblSalt' | t }}
+      <input
+        type="number"
+        min="0"
+        step="0.1"
+        [value]="salt()"
+        (input)="onNumInput($event, (v) => salt.set(v))"
+        name="salt"
+      />
+    </label>
+    <label
+      >{{ 'scanner.lblSatFat' | t }}
+      <input
+        type="number"
+        min="0"
+        step="0.1"
+        [value]="satFat()"
+        (input)="onNumInput($event, (v) => satFat.set(v))"
+        name="satFat"
+      />
+    </label>
+    <label
+      >{{ 'scanner.lblFiber' | t }}
+      <input
+        type="number"
+        min="0"
+        step="0.1"
+        [value]="fiber()"
+        (input)="onNumInput($event, (v) => fiber.set(v))"
+        name="fiber"
+      />
+    </label>
+  </div>
+
+  <p class="hint">{{ 'scanner.hint' | t }}</p>
+
+  <div class="actions">
+    <button (click)="save()" [disabled]="!verdict()">{{ 'scanner.btnSave' | t }}</button>
+    @if (savedMsgKey()) {
+      <span class="save-msg">{{
+        savedMsgKey() === 'needName' ? ('scanner.needName' | t) : ('scanner.savedOk' | t)
+      }}</span>
+    }
+    <button
+      class="reset-btn"
+      (click)="reset()"
+      [title]="'scanner.btnReset' | t"
+      [attr.aria-label]="'scanner.btnReset' | t"
+    >
+      ✕
+    </button>
+  </div>
+
+  <div class="examples">
+    <span>{{ 'scanner.examplesIntro' | t }}</span>
+    @for (e of examples; track e.id) {
+      <button (click)="applyFood(e)">{{ nameOf(e.id) }}</button>
+    }
+  </div>
+</div>
+
+@if (verdict(); as v) {
+  <div class="card verdictcard" id="verdict">
+    <div class="verdict-head">
+      <span class="badge" [ngClass]="v.overall">{{ v.headline }}</span>
+      @if (name()) {
+        <span class="name">{{ name() }}</span>
+      }
+    </div>
+    <p class="verdict-blurb">{{ v.blurb }}</p>
+    @if (sourceKind()) {
+      <p class="source">
+        @if (sourceKind() === 'local') {
+          {{ 'scanner.sourceLocal' | t }}
+        }
+        @if (sourceKind() === 'web') {
+          {{ 'scanner.sourceOff' | t: { brand: sourceBrand() ? ' (' + sourceBrand() + ')' : '' } }}
+        }
+        @if (sourceUrl()) {
+          <a [href]="sourceUrl()!" target="_blank" rel="noopener">{{ 'scanner.sourceLink' | t }}</a>
+        }
+      </p>
+    }
+    <ul class="rows">
+      @for (r of v.rows; track r.label) {
+        <li>
+          <span class="dot" [ngClass]="r.light" [title]="r.label"></span>
+          <span class="rlabel">{{ r.label }}</span>
+          <span class="rline">{{ r.value }} — {{ r.line }}</span>
+        </li>
+      }
+    </ul>
+    @if (v.tips.length > 0) {
+      <div class="tips">
+        <strong>{{ 'scanner.tipsTitle' | t }}</strong>
+        <ul>
+          @for (t of v.tips; track t) {
+            <li>{{ t }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+}

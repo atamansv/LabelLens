@@ -1,0 +1,45 @@
+<section class="head">
+  <div>
+    <h1>{{ 'saved.title' | t }}</h1>
+    <p class="sub" style="margin-bottom: 0">{{ 'saved.sub' | t }}</p>
+  </div>
+  @if (items().length > 0) {
+    <button (click)="exportJson()">{{ 'saved.export' | t }}</button>
+  }
+</section>
+
+<div class="stack">
+  @for (x of items(); track x.id) {
+    <article class="card scard">
+      <div class="stop">
+        <span class="sname">{{ x.name }}</span>
+        @if (verdicts().get(x.id); as v) {
+          <span class="badge" [ngClass]="v.overall">{{ v.headline }}</span>
+        }
+      </div>
+      @if (verdicts().get(x.id); as v) {
+        <div class="srow">
+          @for (r of v.rows; track r.label) {
+            <span class="dot" [ngClass]="r.light" [title]="r.label + ': ' + r.value"></span>
+          }
+        </div>
+      }
+      <span class="smeta">
+        {{ x.form === 'liquid' ? ('verdict.per100ml' | t) : ('verdict.per100g' | t) }}
+        · {{ 'saved.savedOn' | t: { date: dateOf(x) } }}
+      </span>
+      <div class="sactions">
+        <button class="small" (click)="open(x)">{{ 'saved.openScanner' | t }}</button>
+        <button class="small" (click)="remove(x.id)">{{ 'saved.deleteBtn' | t }}</button>
+      </div>
+    </article>
+  }
+</div>
+
+@if (items().length === 0) {
+  <div class="empty card">
+    <div class="big" aria-hidden="true">⭐</div>
+    <p>{{ 'saved.emptyText' | t }}</p>
+    <a routerLink="scan">{{ 'saved.emptyCta' | t }}</a>
+  </div>
+}

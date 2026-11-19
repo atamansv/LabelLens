@@ -1,0 +1,18 @@
+<section class="hero">
+  <h1>{{ 'myths.heroTitle' | t }}</h1>
+  <p class="sub">{{ 'myths.heroSub' | t }}</p>
+</section>
+
+<div class="stack">
+  @for (m of myths; track m.id) {
+    <article class="card mcard">
+      <div class="mtop">
+        <span class="mtag" [ngClass]="m.tag === 'myth' ? 'myth' : 'half'">
+          {{ m.tag === 'myth' ? ('myths.tagMyth' | t) : ('myths.tagHalf' | t) }}
+        </span>
+        <h3>“{{ claimOf(m) }}”</h3>
+      </div>
+      <p class="mfact">{{ factOf(m) }}</p>
+    </article>
+  }
+</div>
