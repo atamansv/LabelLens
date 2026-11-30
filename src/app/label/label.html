@@ -1,6 +1,6 @@
 <section class="hero">
-  <h1>{{ 'scanner.heroTitle' | t }}</h1>
-  <p class="sub">{{ 'scanner.heroSub' | t }}</p>
+  <h1>{{ tr().scanner.heroTitle }}</h1>
+  <p class="sub">{{ tr().scanner.heroSub }}</p>
 </section>
 
 <div class="card formcard">
@@ -10,8 +10,8 @@
         [value]="name()"
         (input)="onNameInput($event)"
         name="pname"
-        [placeholder]="'scanner.namePlaceholder' | t"
-        [attr.aria-label]="'scanner.namePlaceholder' | t"
+        [placeholder]="tr().scanner.namePlaceholder"
+        [attr.aria-label]="tr().scanner.namePlaceholder"
         autocomplete="off"
         (focus)="onNameFocus()"
         (blur)="onNameBlur()"
@@ -43,30 +43,30 @@
             </div>
           }
           @if (loadingSearch()) {
-            <div class="s-state">{{ 'scanner.searching' | t }}</div>
+            <div class="s-state">{{ tr().scanner.searching }}</div>
           }
           @if (!loadingSearch() && searchState() === 'empty') {
-            <div class="s-state">{{ 'scanner.noMatches' | t }}</div>
+            <div class="s-state">{{ tr().scanner.noMatches }}</div>
           }
           @if (!loadingSearch() && searchState() === 'error') {
-            <div class="s-state">{{ 'scanner.offUnreachable' | t }}</div>
+            <div class="s-state">{{ tr().scanner.offUnreachable }}</div>
           }
         </div>
       }
     </div>
-    <div class="segmented" role="group" [attr.aria-label]="'scanner.foodType' | t">
+    <div class="segmented" role="group" [attr.aria-label]="tr().scanner.foodType">
       <button type="button" [class.on]="form() === 'solid'" (click)="form.set('solid')">
-        {{ 'scanner.solid' | t }}
+        {{ tr().scanner.solid }}
       </button>
       <button type="button" [class.on]="form() === 'liquid'" (click)="form.set('liquid')">
-        {{ 'scanner.liquid' | t }}
+        {{ tr().scanner.liquid }}
       </button>
     </div>
   </div>
 
   <div class="grid">
     <label
-      >{{ 'scanner.lblEnergy' | t }}
+      >{{ tr().scanner.lblEnergy }}
       <input
         type="number"
         min="0"
@@ -77,7 +77,7 @@
       />
     </label>
     <label
-      >{{ 'scanner.lblSugar' | t }}
+      >{{ tr().scanner.lblSugar }}
       <input
         type="number"
         min="0"
@@ -88,7 +88,7 @@
       />
     </label>
     <label
-      >{{ 'scanner.lblSalt' | t }}
+      >{{ tr().scanner.lblSalt }}
       <input
         type="number"
         min="0"
@@ -99,7 +99,7 @@
       />
     </label>
     <label
-      >{{ 'scanner.lblSatFat' | t }}
+      >{{ tr().scanner.lblSatFat }}
       <input
         type="number"
         min="0"
@@ -110,7 +110,7 @@
       />
     </label>
     <label
-      >{{ 'scanner.lblFiber' | t }}
+      >{{ tr().scanner.lblFiber }}
       <input
         type="number"
         min="0"
@@ -122,27 +122,27 @@
     </label>
   </div>
 
-  <p class="hint">{{ 'scanner.hint' | t }}</p>
+  <p class="hint">{{ tr().scanner.hint }}</p>
 
   <div class="actions">
-    <button (click)="save()" [disabled]="!verdict()">{{ 'scanner.btnSave' | t }}</button>
+    <button (click)="save()" [disabled]="!verdict()">{{ tr().scanner.btnSave }}</button>
     @if (savedMsgKey()) {
       <span class="save-msg">{{
-        savedMsgKey() === 'needName' ? ('scanner.needName' | t) : ('scanner.savedOk' | t)
+        savedMsgKey() === 'needName' ? tr().scanner.needName : tr().scanner.savedOk
       }}</span>
     }
     <button
       class="reset-btn"
       (click)="reset()"
-      [title]="'scanner.btnReset' | t"
-      [attr.aria-label]="'scanner.btnReset' | t"
+      [title]="tr().scanner.btnReset"
+      [attr.aria-label]="tr().scanner.btnReset"
     >
       ✕
     </button>
   </div>
 
   <div class="examples">
-    <span>{{ 'scanner.examplesIntro' | t }}</span>
+    <span>{{ tr().scanner.examplesIntro }}</span>
     @for (e of examples; track e.id) {
       <button (click)="applyFood(e)">{{ nameOf(e.id) }}</button>
     }
@@ -161,13 +161,17 @@
     @if (sourceKind()) {
       <p class="source">
         @if (sourceKind() === 'local') {
-          {{ 'scanner.sourceLocal' | t }}
+          {{ tr().scanner.sourceLocal }}
         }
         @if (sourceKind() === 'web') {
-          {{ 'scanner.sourceOff' | t: { brand: sourceBrand() ? ' (' + sourceBrand() + ')' : '' } }}
+          {{
+            i18n.fill(tr().scanner.sourceOff, {
+              brand: sourceBrand() ? ' (' + sourceBrand() + ')' : '',
+            })
+          }}
         }
         @if (sourceUrl()) {
-          <a [href]="sourceUrl()!" target="_blank" rel="noopener">{{ 'scanner.sourceLink' | t }}</a>
+          <a [href]="sourceUrl()!" target="_blank" rel="noopener">{{ tr().scanner.sourceLink }}</a>
         }
       </p>
     }
@@ -182,7 +186,7 @@
     </ul>
     @if (v.tips.length > 0) {
       <div class="tips">
-        <strong>{{ 'scanner.tipsTitle' | t }}</strong>
+        <strong>{{ tr().scanner.tipsTitle }}</strong>
         <ul>
           @for (t of v.tips; track t) {
             <li>{{ t }}</li>

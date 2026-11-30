@@ -4,22 +4,19 @@
       <a class="logo" routerLink="scan">
         <span class="logo-icon" aria-hidden="true">🔎</span>
         <span>LabelLens</span>
-        <span class="logo-tag">{{ 'nav.logoTag' | t }}</span>
+        <span class="logo-tag">{{ tr().nav.logoTag }}</span>
       </a>
       <nav class="tabs" aria-label="Primary">
-        <a routerLink="scan" routerLinkActive="on">{{ 'nav.scan' | t }}</a>
-        <a routerLink="foods" routerLinkActive="on">{{ 'nav.foods' | t }}</a>
-        <a routerLink="myths" routerLinkActive="on">{{ 'nav.myths' | t }}</a>
-        <a routerLink="saved" routerLinkActive="on">{{ 'nav.saved' | t }}</a>
+        <a routerLink="scan" routerLinkActive="on">{{ tr().nav.scan }}</a>
+        <a routerLink="foods" routerLinkActive="on">{{ tr().nav.foods }}</a>
+        <a routerLink="myths" routerLinkActive="on">{{ tr().nav.myths }}</a>
+        <a routerLink="saved" routerLinkActive="on">{{ tr().nav.saved }}</a>
       </nav>
       <label class="lang-switch">
         <span class="lang-icon" aria-hidden="true">🌐</span>
-        <select
-          (change)="onLangChange($event)"
-          [attr.aria-label]="'langSwitch' | t"
-        >
+        <select (change)="onLangChange($event)" [attr.aria-label]="tr().langSwitch">
           @for (l of languages; track l.code) {
-            <option [value]="l.code" [selected]="i18n.lang()===l.code">{{ l.label }}</option>
+            <option [value]="l.code" [selected]="i18n.lang() === l.code">{{ l.label }}</option>
           }
         </select>
       </label>
@@ -30,24 +27,24 @@
     <router-outlet />
   </main>
 
-  <footer class="footer">{{ 'nav.footer' | t }}</footer>
+  <footer class="footer">{{ tr().nav.footer }}</footer>
 
   <nav class="bottomnav" aria-label="Primary">
     <a routerLink="scan" routerLinkActive="on">
       <span class="ic" aria-hidden="true">🏷️</span>
-      {{ 'nav.scan' | t }}
+      {{ tr().nav.scan }}
     </a>
     <a routerLink="foods" routerLinkActive="on">
       <span class="ic" aria-hidden="true">🥕</span>
-      {{ 'nav.foods' | t }}
+      {{ tr().nav.foods }}
     </a>
     <a routerLink="myths" routerLinkActive="on">
       <span class="ic" aria-hidden="true">💡</span>
-      {{ 'nav.myths' | t }}
+      {{ tr().nav.myths }}
     </a>
     <a routerLink="saved" routerLinkActive="on">
       <span class="ic" aria-hidden="true">⭐</span>
-      {{ 'nav.saved' | t }}
+      {{ tr().nav.saved }}
     </a>
   </nav>
 </div>

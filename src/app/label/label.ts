@@ -7,7 +7,7 @@ import { buildVerdict, Verdict } from '../lib/verdict';
 import { ScannerBus } from '../lib/scanner';
 import { NutritionApi } from '../lib/nutrition-api';
 import { saveLabel } from '../lib/store';
-import { I18nService, TPipe, Lang } from '../lib/i18n';
+import { I18nService } from '../lib/i18n';
 
 export interface Suggestion {
   key: string;
@@ -24,7 +24,7 @@ export interface Suggestion {
 
 @Component({
   selector: 'app-label',
-  imports: [NgClass, TPipe],
+  imports: [NgClass],
   templateUrl: './label.html',
   styleUrl: './label.css',
 })
@@ -32,6 +32,9 @@ export class Label implements OnDestroy {
   i18n = inject(I18nService);
   private bus = inject(ScannerBus);
   private api = inject(NutritionApi);
+
+  /** Active translation dictionary; re-evaluates only on language change. */
+  readonly tr = computed(() => this.i18n.translations());
 
   // ——— reactive form state (signals) ———
 

@@ -4,11 +4,11 @@ import { Router, RouterLink } from '@angular/router';
 import { SavedLabel, loadSaved, removeLabel } from '../lib/store';
 import { buildVerdict, Verdict } from '../lib/verdict';
 import { ScannerBus } from '../lib/scanner';
-import { I18nService, TPipe } from '../lib/i18n';
+import { I18nService } from '../lib/i18n';
 
 @Component({
   selector: 'app-saved',
-  imports: [NgClass, RouterLink, TPipe],
+  imports: [NgClass, RouterLink],
   templateUrl: './saved.html',
   styleUrl: './saved.css',
 })
@@ -16,6 +16,9 @@ export class Saved {
   i18n = inject(I18nService);
   private bus = inject(ScannerBus);
   private router = inject(Router);
+
+  /** Active translation dictionary; re-evaluates only on language change. */
+  readonly tr = computed(() => this.i18n.translations());
 
   /** Saved labels from localStorage. Changes on add/remove. */
   readonly items = signal<SavedLabel[]>(loadSaved());

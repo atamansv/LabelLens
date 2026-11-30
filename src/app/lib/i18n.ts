@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, computed, effect, Pipe, PipeTransform } from '@angular/core';
+import { Injectable, signal, computed, effect } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { ALL } from '../i18n';
 
@@ -229,38 +229,8 @@ export class I18nService {
     // DOM updates are handled by the effect in the constructor
   }
 
-  /** Dot-path lookup with English fallback: t('scanner.hint', { ... }). */
-  t(key: string, vars?: Record<string, string | number>): string {
-    // Reading lang() here creates a signal dependency when called from
-    // a template (via TPipe) or from a computed/effect context.
-    const lang = this.lang();
-    const resolve = (tr: Translations): string | null => {
-      let node: unknown = tr;
-      for (const part of key.split('.')) {
-        if (node !== null && typeof node === 'object') {
-          node = (node as Record<string, unknown>)[part];
-        } else {
-          return null;
-        }
-      }
-      return typeof node === 'string' ? node : null;
-    };
-    const s = resolve(ALL[lang]) ?? resolve(ALL.en) ?? key;
-    return vars ? fill(s, vars) : s;
-  }
-}
-
-/**
- * `{{ 'scanner.hint' | t }}` — non-pure so the templates re-evaluate when
- * the language signal changes. The `t()` method reads `this.lang()` internally,
- * which registers a signal dependency in the template view. In zoneless mode,
- * the view re-renders automatically when the language changes.
- */
-@Pipe({ name: 't', pure: false })
-export class TPipe implements PipeTransform {
-  private i18n = inject(I18nService);
-
-  transform(key: string, vars?: Record<string, string | number>): string {
-    return this.i18n.t(key, vars);
+  /** Fills `{placeholder}` vars in a translated string, e.g. dates and brands. */
+  fill(template: string, vars: Record<string, string | number>): string {
+    return fill(template, vars);
   }
 }

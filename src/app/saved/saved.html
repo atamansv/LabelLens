@@ -1,10 +1,10 @@
 <section class="head">
   <div>
-    <h1>{{ 'saved.title' | t }}</h1>
-    <p class="sub" style="margin-bottom: 0">{{ 'saved.sub' | t }}</p>
+    <h1>{{ tr().saved.title }}</h1>
+    <p class="sub" style="margin-bottom: 0">{{ tr().saved.sub }}</p>
   </div>
   @if (items().length > 0) {
-    <button (click)="exportJson()">{{ 'saved.export' | t }}</button>
+    <button (click)="exportJson()">{{ tr().saved.export }}</button>
   }
 </section>
 
@@ -25,12 +25,12 @@
         </div>
       }
       <span class="smeta">
-        {{ x.form === 'liquid' ? ('verdict.per100ml' | t) : ('verdict.per100g' | t) }}
-        · {{ 'saved.savedOn' | t: { date: dateOf(x) } }}
+        {{ x.form === 'liquid' ? tr().verdict.per100ml : tr().verdict.per100g }}
+        · {{ i18n.fill(tr().saved.savedOn, { date: dateOf(x) }) }}
       </span>
       <div class="sactions">
-        <button class="small" (click)="open(x)">{{ 'saved.openScanner' | t }}</button>
-        <button class="small" (click)="remove(x.id)">{{ 'saved.deleteBtn' | t }}</button>
+        <button class="small" (click)="open(x)">{{ tr().saved.openScanner }}</button>
+        <button class="small" (click)="remove(x.id)">{{ tr().saved.deleteBtn }}</button>
       </div>
     </article>
   }
@@ -39,7 +39,7 @@
 @if (items().length === 0) {
   <div class="empty card">
     <div class="big" aria-hidden="true">⭐</div>
-    <p>{{ 'saved.emptyText' | t }}</p>
-    <a routerLink="scan">{{ 'saved.emptyCta' | t }}</a>
+    <p>{{ tr().saved.emptyText }}</p>
+    <a routerLink="scan">{{ tr().saved.emptyCta }}</a>
   </div>
 }

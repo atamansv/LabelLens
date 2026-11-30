@@ -1,14 +1,14 @@
 <section class="hero">
-  <h1>{{ 'foods.heroTitle' | t }}</h1>
-  <p class="sub">{{ 'foods.heroSub' | t }}</p>
+  <h1>{{ tr().foods.heroTitle }}</h1>
+  <p class="sub">{{ tr().foods.heroSub }}</p>
 </section>
 
 <div class="tools">
   <input
     [value]="q()"
     (input)="onSearchInput($event)"
-    [placeholder]="'foods.searchPlaceholder' | t"
-    [attr.aria-label]="'foods.searchPlaceholder' | t"
+    [placeholder]="tr().foods.searchPlaceholder"
+    [attr.aria-label]="tr().foods.searchPlaceholder"
   />
   <select [value]="cat()" (change)="onCatChange($event)" aria-label="Filter by category">
     @for (c of cats; track c) {
@@ -39,12 +39,12 @@
       <p class="fnote">{{ noteOf(f) }}</p>
       <p class="ftip">{{ tipOf(f) }}</p>
       <div class="factions">
-        <button class="small" (click)="send(f)">{{ 'foods.openScanner' | t }}</button>
+        <button class="small" (click)="send(f)">{{ tr().foods.openScanner }}</button>
       </div>
     </article>
   }
 </div>
 
 @if (list().length === 0) {
-  <p class="empty">{{ 'foods.noMatch' | t }}</p>
+  <p class="empty">{{ tr().foods.noMatch }}</p>
 }

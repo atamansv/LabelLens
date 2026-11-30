@@ -1,6 +1,6 @@
 <section class="hero">
-  <h1>{{ 'myths.heroTitle' | t }}</h1>
-  <p class="sub">{{ 'myths.heroSub' | t }}</p>
+  <h1>{{ tr().myths.heroTitle }}</h1>
+  <p class="sub">{{ tr().myths.heroSub }}</p>
 </section>
 
 <div class="stack">
@@ -8,7 +8,7 @@
     <article class="card mcard">
       <div class="mtop">
         <span class="mtag" [ngClass]="m.tag === 'myth' ? 'myth' : 'half'">
-          {{ m.tag === 'myth' ? ('myths.tagMyth' | t) : ('myths.tagHalf' | t) }}
+          {{ m.tag === 'myth' ? tr().myths.tagMyth : tr().myths.tagHalf }}
         </span>
         <h3>“{{ claimOf(m) }}”</h3>
       </div>

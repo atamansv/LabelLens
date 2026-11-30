@@ -4,13 +4,13 @@ import { Router } from '@angular/router';
 import { Food, FOODS, FoodCat } from '../data/foods';
 import { buildVerdict, Verdict } from '../lib/verdict';
 import { ScannerBus } from '../lib/scanner';
-import { I18nService, TPipe } from '../lib/i18n';
+import { I18nService } from '../lib/i18n';
 
 type CatFilter = FoodCat | 'all';
 
 @Component({
   selector: 'app-foods',
-  imports: [NgClass, TPipe],
+  imports: [NgClass],
   templateUrl: './foods.html',
   styleUrl: './foods.css',
 })
@@ -18,6 +18,9 @@ export class Foods {
   i18n = inject(I18nService);
   private bus = inject(ScannerBus);
   private router = inject(Router);
+
+  /** Active translation dictionary; re-evaluates only on language change. */
+  readonly tr = computed(() => this.i18n.translations());
 
   // ——— reactive filter state ———
 
