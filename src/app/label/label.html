@@ -7,9 +7,8 @@
   <div class="form-top">
     <div class="name-wrap">
       <input
-        [value]="name()"
+        [formField]="tree.name"
         (input)="onNameInput($event)"
-        name="pname"
         [placeholder]="tr().scanner.namePlaceholder"
         [attr.aria-label]="tr().scanner.namePlaceholder"
         autocomplete="off"
@@ -55,10 +54,10 @@
       }
     </div>
     <div class="segmented" role="group" [attr.aria-label]="tr().scanner.foodType">
-      <button type="button" [class.on]="form() === 'solid'" (click)="form.set('solid')">
+      <button type="button" [class.on]="model().form === 'solid'" (click)="setForm('solid')">
         {{ tr().scanner.solid }}
       </button>
-      <button type="button" [class.on]="form() === 'liquid'" (click)="form.set('liquid')">
+      <button type="button" [class.on]="model().form === 'liquid'" (click)="setForm('liquid')">
         {{ tr().scanner.liquid }}
       </button>
     </div>
@@ -67,58 +66,23 @@
   <div class="grid">
     <label
       >{{ tr().scanner.lblEnergy }}
-      <input
-        type="number"
-        min="0"
-        step="1"
-        [value]="kcal()"
-        (input)="onNumInput($event, (v) => kcal.set(v))"
-        name="kcal"
-      />
+      <input type="number" step="1" [formField]="tree.kcal" />
     </label>
     <label
       >{{ tr().scanner.lblSugar }}
-      <input
-        type="number"
-        min="0"
-        step="0.1"
-        [value]="sugar()"
-        (input)="onNumInput($event, (v) => sugar.set(v))"
-        name="sugar"
-      />
+      <input type="number" step="0.1" [formField]="tree.sugar" />
     </label>
     <label
       >{{ tr().scanner.lblSalt }}
-      <input
-        type="number"
-        min="0"
-        step="0.1"
-        [value]="salt()"
-        (input)="onNumInput($event, (v) => salt.set(v))"
-        name="salt"
-      />
+      <input type="number" step="0.1" [formField]="tree.salt" />
     </label>
     <label
       >{{ tr().scanner.lblSatFat }}
-      <input
-        type="number"
-        min="0"
-        step="0.1"
-        [value]="satFat()"
-        (input)="onNumInput($event, (v) => satFat.set(v))"
-        name="satFat"
-      />
+      <input type="number" step="0.1" [formField]="tree.satFat" />
     </label>
     <label
       >{{ tr().scanner.lblFiber }}
-      <input
-        type="number"
-        min="0"
-        step="0.1"
-        [value]="fiber()"
-        (input)="onNumInput($event, (v) => fiber.set(v))"
-        name="fiber"
-      />
+      <input type="number" step="0.1" [formField]="tree.fiber" />
     </label>
   </div>
 
@@ -153,8 +117,8 @@
   <div class="card verdictcard" id="verdict">
     <div class="verdict-head">
       <span class="badge" [ngClass]="v.overall">{{ v.headline }}</span>
-      @if (name()) {
-        <span class="name">{{ name() }}</span>
+      @if (model().name) {
+        <span class="name">{{ model().name }}</span>
       }
     </div>
     <p class="verdict-blurb">{{ v.blurb }}</p>

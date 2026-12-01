@@ -1,5 +1,6 @@
 import { Component, inject, signal, computed, effect, OnDestroy } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { FormField, form } from '@angular/forms/signals';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
 import { Food, FOODS, FoodCat } from '../data/foods';
 import { FoodForm, Nutrients } from '../data/thresholds';
@@ -22,9 +23,35 @@ export interface Suggestion {
   url?: string;
 }
 
+/**
+ * Scanner form model. Nutrient fields are `number | null`: an empty input is
+ * `null` (distinct from a real `0`), which the verdict treats as "no value".
+ * `form` lives in the model (the verdict + save need it) but is edited by the
+ * segmented buttons, not a `formField` binding.
+ */
+export interface ScannerModel {
+  name: string;
+  form: FoodForm;
+  kcal: number | null;
+  sugar: number | null;
+  salt: number | null;
+  satFat: number | null;
+  fiber: number | null;
+}
+
+const INITIAL_MODEL: ScannerModel = {
+  name: '',
+  form: 'solid',
+  kcal: 0,
+  sugar: 0,
+  salt: 0,
+  satFat: 0,
+  fiber: 0,
+};
+
 @Component({
   selector: 'app-label',
-  imports: [NgClass],
+  imports: [NgClass, FormField],
   templateUrl: './label.html',
   styleUrl: './label.css',
 })
@@ -36,30 +63,35 @@ export class Label implements OnDestroy {
   /** Active translation dictionary; re-evaluates only on language change. */
   readonly tr = computed(() => this.i18n.translations());
 
-  // ——— reactive form state (signals) ———
+  // ——— form state: one model signal wrapped in a Signal Forms field tree ———
 
-  readonly name = signal('');
-  readonly form = signal<FoodForm>('solid');
-  readonly kcal = signal(0);
-  readonly sugar = signal(0);
-  readonly salt = signal(0);
-  readonly satFat = signal(0);
-  readonly fiber = signal(0);
+  readonly model = signal<ScannerModel>({ ...INITIAL_MODEL });
+  readonly tree = form(this.model);
 
-  // ——— derived: verdict is computed from inputs + language ———
+  // ——— derived: verdict is computed from the model + language ———
 
   readonly verdict = computed<Verdict | null>(() => {
-    const kcal = this.num(this.kcal());
-    const sugar = this.num(this.sugar());
-    const salt = this.num(this.salt());
-    const satFat = this.num(this.satFat());
-    const fiber = this.num(this.fiber());
-    // Only show verdict once the user enters at least one value
-    if (kcal === 0 && sugar === 0 && salt === 0 && satFat === 0 && fiber === 0) return null;
+    const m = this.model();
+    // Only show a verdict once at least one nutrient has a real (non-zero) value.
+    if (
+      !this.hasValue(m.kcal) &&
+      !this.hasValue(m.sugar) &&
+      !this.hasValue(m.salt) &&
+      !this.hasValue(m.satFat) &&
+      !this.hasValue(m.fiber)
+    ) {
+      return null;
+    }
     return buildVerdict(
-      { kcal, sugar, salt, satFat, fiber },
-      this.form(),
-      this.i18n.translations(),
+      {
+        kcal: this.num(m.kcal),
+        sugar: this.num(m.sugar),
+        salt: this.num(m.salt),
+        satFat: this.num(m.satFat),
+        fiber: this.num(m.fiber),
+      },
+      m.form,
+      this.tr(),
     );
   });
 
@@ -120,11 +152,17 @@ export class Label implements OnDestroy {
     if (this.hideTimer) clearTimeout(this.hideTimer);
   }
 
-  // ——— name input handler ———
+  // ——— form field writers ———
+
+  /** Segmented solid/liquid control. */
+  setForm(f: FoodForm) {
+    this.model.update((m) => ({ ...m, form: f }));
+  }
+
+  // ——— name input handlers (value itself is bound via `formField`) ———
 
   onNameInput(e: Event) {
     const v = (e.target as HTMLInputElement).value;
-    this.name.set(v);
     this.foodId.set(null); // user is typing their own name
     this.nameChanges.next(v);
   }
@@ -134,12 +172,13 @@ export class Label implements OnDestroy {
       clearTimeout(this.hideTimer);
       this.hideTimer = null;
     }
+    const name = this.model().name;
     if (
-      this.name().trim().length >= 2 &&
+      name.trim().length >= 2 &&
       this.suggestions().length === 0 &&
       this.searchState() === 'idle'
     ) {
-      this.updateSuggestions(this.name());
+      this.updateSuggestions(name);
     }
   }
 
@@ -175,27 +214,18 @@ export class Label implements OnDestroy {
     }
   }
 
-  // ——— number input handlers ———
-
-  onNumInput(e: Event, setter: (v: number) => void) {
-    const v = (e.target as HTMLInputElement).valueAsNumber;
-    setter(Number.isFinite(v) && v >= 0 ? v : 0);
-  }
-
-  onFormChange(e: Event) {
-    this.form.set((e.target as HTMLSelectElement).value as FoodForm);
-  }
-
   // ——— prefill / food selection ———
 
   apply(name: string, form: FoodForm, n: Nutrients, foodId?: string) {
-    this.name.set(name);
-    this.form.set(form);
-    this.kcal.set(n.kcal);
-    this.sugar.set(n.sugar);
-    this.salt.set(n.salt);
-    this.satFat.set(n.satFat);
-    this.fiber.set(n.fiber ?? 0);
+    this.model.set({
+      name,
+      form,
+      kcal: n.kcal,
+      sugar: n.sugar,
+      salt: n.salt,
+      satFat: n.satFat,
+      fiber: n.fiber ?? 0,
+    });
     this.foodId.set(foodId ?? null);
     this.sourceKind.set(foodId ? 'local' : null);
     this.sourceBrand.set(null);
@@ -206,17 +236,19 @@ export class Label implements OnDestroy {
   }
 
   applyFood(f: Food) {
-    this.apply(this.i18n.translations().foods.items[f.id].name, f.form, f.n, f.id);
+    this.apply(this.tr().foods.items[f.id].name, f.form, f.n, f.id);
   }
 
   select(s: Suggestion) {
-    this.name.set(s.name);
-    this.form.set(s.form);
-    this.kcal.set(s.n.kcal);
-    this.sugar.set(s.n.sugar);
-    this.salt.set(s.n.salt);
-    this.satFat.set(s.n.satFat);
-    this.fiber.set(s.n.fiber ?? 0);
+    this.model.set({
+      name: s.name,
+      form: s.form,
+      kcal: s.n.kcal,
+      sugar: s.n.sugar,
+      salt: s.n.salt,
+      satFat: s.n.satFat,
+      fiber: s.n.fiber ?? 0,
+    });
     this.foodId.set(s.foodId ?? null);
     this.sourceKind.set(s.icon === 'web' ? 'web' : 'local');
     this.sourceBrand.set(s.icon === 'web' ? (s.sub ?? null) : null);
@@ -231,13 +263,7 @@ export class Label implements OnDestroy {
   // ——— actions ———
 
   reset() {
-    this.name.set('');
-    this.form.set('solid');
-    this.kcal.set(0);
-    this.sugar.set(0);
-    this.salt.set(0);
-    this.satFat.set(0);
-    this.fiber.set(0);
+    this.model.set({ ...INITIAL_MODEL });
     this.savedMsgKey.set(null);
     this.sourceKind.set(null);
     this.sourceBrand.set(null);
@@ -251,9 +277,9 @@ export class Label implements OnDestroy {
   }
 
   save() {
-    const verdict = this.verdict();
-    if (!verdict) return;
-    const name = this.name().trim();
+    if (!this.verdict()) return;
+    const m = this.model();
+    const name = m.name.trim();
     if (!name) {
       this.savedMsgKey.set('needName');
       return;
@@ -261,7 +287,7 @@ export class Label implements OnDestroy {
     saveLabel({
       id: `${Date.now()}`,
       name,
-      form: this.form(),
+      form: m.form,
       n: this.currentNutrients(),
       savedAt: Date.now(),
     });
@@ -272,27 +298,35 @@ export class Label implements OnDestroy {
 
   /** Localized name for a built-in food (fallback: the id). */
   nameOf(id: string): string {
-    return this.i18n.translations().foods.items[id]?.name ?? id;
+    return this.tr().foods.items[id]?.name ?? id;
   }
 
   // ——— private helpers ———
 
   private currentNutrients(): Nutrients {
+    const m = this.model();
     return {
-      kcal: this.num(this.kcal()),
-      sugar: this.num(this.sugar()),
-      salt: this.num(this.salt()),
-      satFat: this.num(this.satFat()),
-      fiber: this.num(this.fiber()),
+      kcal: this.num(m.kcal),
+      sugar: this.num(m.sugar),
+      salt: this.num(m.salt),
+      satFat: this.num(m.satFat),
+      fiber: this.num(m.fiber),
     };
+  }
+
+  /** A nutrient counts as "entered" only if it is a real, non-zero value. */
+  private hasValue(v: number | null): boolean {
+    return (v ?? 0) !== 0;
   }
 
   /** Re-derive language-dependent text after a language switch. */
   private relocalize() {
-    const tr = this.i18n.translations();
+    const tr = this.tr();
     const foodId = this.foodId();
-    if (foodId && tr.foods.items[foodId]) {
-      this.name.set(tr.foods.items[foodId].name);
+    const item = foodId ? tr.foods.items[foodId] : undefined;
+    // Only rewrite the name when it still matches the built-in food's old label.
+    if (item && this.model().name !== item.name) {
+      this.model.update((m) => ({ ...m, name: item.name }));
     }
     const sugs = this.suggestions();
     if (sugs.length > 0) {
@@ -310,10 +344,9 @@ export class Label implements OnDestroy {
     }
   }
 
-  /** Normalizes values that may come from number inputs as strings. */
-  private num(v: unknown): number {
-    const n = typeof v === 'number' ? v : parseFloat(String(v));
-    return Number.isFinite(n) ? Math.max(0, n) : 0;
+  /** Normalizes a nullable nutrient to a clamped, finite number. */
+  private num(v: number | null): number {
+    return v != null && Number.isFinite(v) ? Math.max(0, v) : 0;
   }
 
   private updateSuggestions(raw: string) {
@@ -327,7 +360,7 @@ export class Label implements OnDestroy {
       return;
     }
 
-    const tr = this.i18n.translations();
+    const tr = this.tr();
     const locals: Suggestion[] = FOODS.filter((f) =>
       tr.foods.items[f.id].name.toLowerCase().includes(q.toLowerCase()),
     )
