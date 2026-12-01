@@ -23,25 +23,31 @@ describe('NutritionApi.search', () => {
     const values: unknown[] = [];
     const errors: unknown[] = [];
 
-    api.search('cola').subscribe({
-      next: (hits) => values.push(hits),
-      error: (err) => errors.push(err),
-    });
+    vi.useFakeTimers();
+    try {
+      api.search('cola').subscribe({
+        next: (hits) => values.push(hits),
+        error: (err) => errors.push(err),
+      });
 
-    http.expectOne((req) => req.url.includes('/cgi/search.pl')).flush('unavailable', {
-      status: 503,
-      statusText: 'Service Unavailable',
-    });
+      http.expectOne((req) => req.url.includes('/cgi/search.pl')).flush('unavailable', {
+        status: 503,
+        statusText: 'Service Unavailable',
+      });
 
-    await new Promise((resolve) => setTimeout(resolve, 850));
+      // The retry is scheduled with an 800ms delay — advance time deterministically.
+      await vi.advanceTimersByTimeAsync(850);
 
-    http.expectOne((req) => req.url.includes('/cgi/search.pl')).flush('unavailable', {
-      status: 503,
-      statusText: 'Service Unavailable',
-    });
+      http.expectOne((req) => req.url.includes('/cgi/search.pl')).flush('unavailable', {
+        status: 503,
+        statusText: 'Service Unavailable',
+      });
 
-    expect(values).toEqual([]);
-    expect(errors.length).toBe(1);
+      expect(values).toEqual([]);
+      expect(errors.length).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('still returns mapped hits when the API succeeds', () => {
