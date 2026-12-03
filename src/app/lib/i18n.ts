@@ -207,15 +207,17 @@ export class I18nService {
   readonly langChanges$ = toObservable(this.lang);
 
   constructor() {
-    const l = this.lang();
-    document.documentElement.lang = l;
-    document.title = ALL[l].nav.docTitle;
+    this.setDocumentLang();
     // Keep document in sync when language changes
     effect(() => {
-      const lang = this.lang();
-      document.documentElement.lang = lang;
-      document.title = ALL[lang].nav.docTitle;
+      this.setDocumentLang();
     });
+  }
+
+  setDocumentLang() {
+    const lang = this.lang();
+    document.documentElement.lang = lang;
+    document.title = ALL[lang].nav.docTitle;
   }
 
   setLang(l: Lang) {
