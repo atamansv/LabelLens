@@ -1,5 +1,4 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { SavedLabel, loadSaved, removeLabel } from '../lib/store';
 import { buildVerdict, Verdict } from '../lib/verdict';
@@ -8,7 +7,7 @@ import { I18nService } from '../lib/i18n';
 
 @Component({
   selector: 'app-saved',
-  imports: [NgClass, RouterLink],
+  imports: [RouterLink],
   templateUrl: './saved.html',
   styleUrl: './saved.css',
 })

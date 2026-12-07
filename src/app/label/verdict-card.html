@@ -1,6 +1,6 @@
 <div class="card verdictcard" id="verdict">
   <div class="verdict-head">
-    <span class="badge" [ngClass]="verdict().overall">{{ verdict().headline }}</span>
+    <span class="badge" [class]="verdict().overall">{{ verdict().headline }}</span>
     @if (name()) {
       <span class="name">{{ name() }}</span>
     }
@@ -26,7 +26,7 @@
   <ul class="rows">
     @for (r of verdict().rows; track r.label) {
       <li>
-        <span class="dot" [ngClass]="r.light" [title]="r.label"></span>
+        <span class="dot" [class]="r.light" [title]="r.label"></span>
         <span class="rlabel">{{ r.label }}</span>
         <span class="rline">{{ r.value }} — {{ r.line }}</span>
       </li>

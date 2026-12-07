@@ -1,5 +1,4 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { Verdict } from '../lib/verdict';
 import { I18nService } from '../lib/i18n';
 
@@ -10,7 +9,7 @@ import { I18nService } from '../lib/i18n';
  */
 @Component({
   selector: 'app-verdict-card',
-  imports: [NgClass],
+  imports: [],
   templateUrl: './verdict-card.html',
   styleUrl: './verdict-card.css',
 })

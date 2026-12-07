@@ -7,7 +7,7 @@
   @for (m of myths; track m.id) {
     <article class="card mcard">
       <div class="mtop">
-        <span class="mtag" [ngClass]="m.tag === 'myth' ? 'myth' : 'half'">
+        <span class="mtag" [class]="m.tag === 'myth' ? 'myth' : 'half'">
           {{ m.tag === 'myth' ? tr().myths.tagMyth : tr().myths.tagHalf }}
         </span>
         <h3>“{{ claimOf(m) }}”</h3>

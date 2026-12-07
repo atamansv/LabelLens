@@ -1,11 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { MYTHS, Myth } from '../data/myths';
 import { I18nService } from '../lib/i18n';
 
 @Component({
   selector: 'app-myths',
-  imports: [NgClass],
+  imports: [],
   templateUrl: './myths.html',
   styleUrl: './myths.css',
 })

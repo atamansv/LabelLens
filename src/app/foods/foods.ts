@@ -1,5 +1,4 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
 import { Food, FOODS, FoodCat } from '../data/foods';
 import { buildVerdict, Verdict } from '../lib/verdict';
@@ -10,7 +9,7 @@ type CatFilter = FoodCat | 'all';
 
 @Component({
   selector: 'app-foods',
-  imports: [NgClass],
+  imports: [],
   templateUrl: './foods.html',
   styleUrl: './foods.css',
 })

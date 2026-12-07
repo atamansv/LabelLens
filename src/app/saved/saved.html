@@ -14,13 +14,13 @@
       <div class="stop">
         <span class="sname">{{ x.name }}</span>
         @if (verdicts().get(x.id); as v) {
-          <span class="badge" [ngClass]="v.overall">{{ v.headline }}</span>
+          <span class="badge" [class]="v.overall">{{ v.headline }}</span>
         }
       </div>
       @if (verdicts().get(x.id); as v) {
         <div class="srow">
           @for (r of v.rows; track r.label) {
-            <span class="dot" [ngClass]="r.light" [title]="r.label + ': ' + r.value"></span>
+            <span class="dot" [class]="r.light" [title]="r.label + ': ' + r.value"></span>
           }
         </div>
       }
