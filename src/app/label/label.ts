@@ -111,6 +111,12 @@ export class Label {
   readonly loadingSearch = signal(false);
   readonly searchState = signal<'idle' | 'searching' | 'empty' | 'error'>('idle');
 
+  /** Id of the highlighted suggestion, so screen readers announce it via
+   *  aria-activedescendant while the user arrows through the list. */
+  readonly activeDescendant = computed(() =>
+    this.activeIdx() >= 0 ? `sc-sug-${this.activeIdx()}` : null,
+  );
+
   /** Set when the current values came from a built-in food. */
   readonly foodId = signal<string | null>(null);
 
