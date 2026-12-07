@@ -1,6 +1,7 @@
-import { Component, inject, signal, computed, effect, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, inject, signal, computed, effect } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FormField, form } from '@angular/forms/signals';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
 import { Food, FOODS, FoodCat } from '../data/foods';
 import { FoodForm, Nutrients } from '../data/thresholds';
@@ -55,10 +56,11 @@ const INITIAL_MODEL: ScannerModel = {
   templateUrl: './label.html',
   styleUrl: './label.css',
 })
-export class Label implements OnDestroy {
+export class Label {
   i18n = inject(I18nService);
   private bus = inject(ScannerBus);
   private api = inject(NutritionApi);
+  private destroyRef = inject(DestroyRef);
 
   /** Active translation dictionary; re-evaluates only on language change. */
   readonly tr = computed(() => this.i18n.translations());
@@ -121,9 +123,8 @@ export class Label implements OnDestroy {
   // ——— search pipeline (RxJS for debounce — classic use case) ———
 
   private nameChanges = new Subject<string>();
+  /** In-flight lookup; replaced (cancelled) whenever a newer query starts. */
   private remoteSub: Subscription | null = null;
-  private searchSub: Subscription | null = null;
-  private busSub: Subscription | null = null;
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -131,7 +132,10 @@ export class Label implements OnDestroy {
     if (this.bus.last) {
       this.apply(this.bus.last.name, this.bus.last.form, this.bus.last.n, this.bus.last.foodId);
     }
-    this.busSub = this.bus.changes$().subscribe((p) => this.apply(p.name, p.form, p.n, p.foodId));
+    this.bus
+      .changes$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((p) => this.apply(p.name, p.form, p.n, p.foodId));
 
     // ——— Language re-localization (signal-based, auto-cleaned on destroy) ———
     effect(() => {
@@ -140,16 +144,13 @@ export class Label implements OnDestroy {
     });
 
     // ——— Search: debounced name input → suggestions ———
-    this.searchSub = this.nameChanges
-      .pipe(debounceTime(300), distinctUntilChanged())
+    this.nameChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
       .subscribe((q) => this.updateSuggestions(q));
-  }
 
-  ngOnDestroy() {
-    this.busSub?.unsubscribe();
-    this.searchSub?.unsubscribe();
-    this.remoteSub?.unsubscribe();
-    if (this.hideTimer) clearTimeout(this.hideTimer);
+    this.destroyRef.onDestroy(() => {
+      if (this.hideTimer) clearTimeout(this.hideTimer);
+    });
   }
 
   // ——— form field writers ———
@@ -382,38 +383,41 @@ export class Label implements OnDestroy {
     this.loadingSearch.set(true);
     this.searchState.set('searching');
 
-    this.remoteSub = this.api.search(q).subscribe({
-      next: (hits) => {
-        const current = this.suggestions();
-        const existing = new Set(current.map((s) => s.label.toLowerCase()));
-        const merged: Suggestion[] = [
-          ...current,
-          ...hits
-            .map((h) => ({
-              key: `web-${h.code}`,
-              label: h.name,
-              sub: h.brands,
-              icon: 'web' as const,
-              name: h.name,
-              form: h.form,
-              n: h.n,
-              url: h.url,
-            }))
-            .filter((s) => !existing.has(s.label.toLowerCase())),
-        ];
-        this.suggestions.set(merged.slice(0, 8));
-        this.activeIdx.set(
-          this.suggestions().length > 0
-            ? Math.min(Math.max(this.activeIdx(), 0), this.suggestions().length - 1)
-            : -1,
-        );
-        this.loadingSearch.set(false);
-        this.searchState.set(this.suggestions().length > 0 ? 'idle' : 'empty');
-      },
-      error: () => {
-        this.loadingSearch.set(false);
-        this.searchState.set(this.suggestions().length > 0 ? 'idle' : 'error');
-      },
-    });
+    this.remoteSub = this.api
+      .search(q)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (hits) => {
+          const current = this.suggestions();
+          const existing = new Set(current.map((s) => s.label.toLowerCase()));
+          const merged: Suggestion[] = [
+            ...current,
+            ...hits
+              .map((h) => ({
+                key: `web-${h.code}`,
+                label: h.name,
+                sub: h.brands,
+                icon: 'web' as const,
+                name: h.name,
+                form: h.form,
+                n: h.n,
+                url: h.url,
+              }))
+              .filter((s) => !existing.has(s.label.toLowerCase())),
+          ];
+          this.suggestions.set(merged.slice(0, 8));
+          this.activeIdx.set(
+            this.suggestions().length > 0
+              ? Math.min(Math.max(this.activeIdx(), 0), this.suggestions().length - 1)
+              : -1,
+          );
+          this.loadingSearch.set(false);
+          this.searchState.set(this.suggestions().length > 0 ? 'idle' : 'empty');
+        },
+        error: () => {
+          this.loadingSearch.set(false);
+          this.searchState.set(this.suggestions().length > 0 ? 'idle' : 'error');
+        },
+      });
   }
 }
