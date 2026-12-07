@@ -1,0 +1,45 @@
+<div class="card verdictcard" id="verdict">
+  <div class="verdict-head">
+    <span class="badge" [ngClass]="verdict().overall">{{ verdict().headline }}</span>
+    @if (name()) {
+      <span class="name">{{ name() }}</span>
+    }
+  </div>
+  <p class="verdict-blurb">{{ verdict().blurb }}</p>
+  @if (sourceKind()) {
+    <p class="source">
+      @if (sourceKind() === 'local') {
+        {{ tr().scanner.sourceLocal }}
+      }
+      @if (sourceKind() === 'web') {
+        {{
+          i18n.fill(tr().scanner.sourceOff, {
+            brand: sourceBrand() ? ' (' + sourceBrand() + ')' : '',
+          })
+        }}
+      }
+      @if (sourceUrl()) {
+        <a [href]="sourceUrl()!" target="_blank" rel="noopener">{{ tr().scanner.sourceLink }}</a>
+      }
+    </p>
+  }
+  <ul class="rows">
+    @for (r of verdict().rows; track r.label) {
+      <li>
+        <span class="dot" [ngClass]="r.light" [title]="r.label"></span>
+        <span class="rlabel">{{ r.label }}</span>
+        <span class="rline">{{ r.value }} — {{ r.line }}</span>
+      </li>
+    }
+  </ul>
+  @if (verdict().tips.length > 0) {
+    <div class="tips">
+      <strong>{{ tr().scanner.tipsTitle }}</strong>
+      <ul>
+        @for (t of verdict().tips; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

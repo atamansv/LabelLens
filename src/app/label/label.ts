@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, signal, computed, effect } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { FormField, form } from '@angular/forms/signals';
+import { VerdictCard } from './verdict-card';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
 import { Food, FOODS, FoodCat } from '../data/foods';
@@ -52,7 +52,7 @@ const INITIAL_MODEL: ScannerModel = {
 
 @Component({
   selector: 'app-label',
-  imports: [NgClass, FormField],
+  imports: [VerdictCard, FormField],
   templateUrl: './label.html',
   styleUrl: './label.css',
 })
