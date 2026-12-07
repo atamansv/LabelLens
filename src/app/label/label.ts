@@ -128,14 +128,17 @@ export class Label {
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
-    // ——— ScannerBus: apply pending prefill on init, then listen for new ones ———
-    if (this.bus.last) {
-      this.apply(this.bus.last.name, this.bus.last.form, this.bus.last.n, this.bus.last.foodId);
+    // ——— ScannerBus: apply pending prefill on init, then react to new ones ———
+    const pending = this.bus.request();
+    if (pending) {
+      this.apply(pending.name, pending.form, pending.n, pending.foodId);
     }
-    this.bus
-      .changes$()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((p) => this.apply(p.name, p.form, p.n, p.foodId));
+    // The effect re-runs whenever a new prefill is sent, and is torn down
+    // automatically with the component (it lives in the component's context).
+    effect(() => {
+      const p = this.bus.request();
+      if (p) this.apply(p.name, p.form, p.n, p.foodId);
+    });
 
     // ——— Language re-localization (signal-based, auto-cleaned on destroy) ———
     effect(() => {
