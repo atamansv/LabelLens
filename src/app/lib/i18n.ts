@@ -1,5 +1,4 @@
 import { Injectable, signal, computed, effect } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
 import { ALL } from '../i18n';
 
 export type Lang = 'en' | 'uk' | 'es' | 'fr' | 'de' | 'pl';
@@ -199,12 +198,6 @@ export class I18nService {
 
   /** BCP-47 locale tag derived from the active language. */
   readonly locale = computed(() => this.translations().locale);
-
-  /**
-   * Observable bridge for components that prefer RxJS subscriptions.
-   * Emits the current language and then on every change.
-   */
-  readonly langChanges$ = toObservable(this.lang);
 
   constructor() {
     this.setDocumentLang();
