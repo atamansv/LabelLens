@@ -1,4 +1,4 @@
-import type { Lang, Translations } from '../lib/i18n';
+import type { Translations } from '../lib/i18n';
 
 export const uk: Translations = {
   code: 'uk',
@@ -84,7 +84,7 @@ export const uk: Translations = {
     blurbGreen: 'Цифри виглядають добре — цей продукт може регулярно бути на вашому столі.',
     blurbAmber:
       'Нічого страшного, але це не «безкоштовна» їжа. Порції мають значення, і іноді міняти його на інше — здорова звичка.',
-    blurbRed: 'Багато {issues} {per}. Чудово для особливих днів — тільки нехай не закрadaється в кожен день.',
+    blurbRed: 'Багато {issues} {per}. Чудово для особливих днів — тільки нехай не закрaдaється в кожен день.',
     issueSugar: 'цукор ({v} г)',
     issueSalt: 'сіль ({v} г)',
     issueFat: 'насичені жири ({v} г)',

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal, computed, effect } from '@angular/core';
+import { Component, DestroyRef, inject, signal, computed, effect, untracked } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { VerdictCard } from './verdict-card';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -149,12 +149,14 @@ export class Label {
     // ——— Language re-localization (signal-based, auto-cleaned on destroy) ———
     effect(() => {
       this.i18n.lang();
-      this.relocalize();
+      untracked(() => {
+        this.relocalize();
+      });
     });
 
     // ——— Search: debounced name input → suggestions ———
     this.nameChanges
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .pipe(debounceTime(1000), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
       .subscribe((q) => this.updateSuggestions(q));
 
     this.destroyRef.onDestroy(() => {
