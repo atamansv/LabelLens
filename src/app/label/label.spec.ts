@@ -64,10 +64,12 @@ describe('Label (signal forms)', () => {
       fixture.detectChanges();
 
       type(textInputs(fixture.nativeElement)[0], 'cola');
-      await vi.advanceTimersByTimeAsync(300); // debounce
+      await vi.advanceTimersByTimeAsync(1050); // the component debounces name input by 1000ms
 
-      const req = http.expectOne((r) => r.url.includes('/cgi/search.pl'));
-      req.flush({ products: [] });
+      const req = http.expectOne((r) =>
+        r.url.startsWith('https://search.openfoodfacts.org/search'),
+      );
+      req.flush({ hits: [] });
 
       expect(label.suggestions().some((s) => s.icon === 'local')).toBe(true);
     } finally {

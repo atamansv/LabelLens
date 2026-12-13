@@ -5,26 +5,64 @@ import { map, retry } from 'rxjs/operators';
 import { FoodForm, Nutrients } from '../data/thresholds';
 
 /**
- * Product search against the Open Food Facts database (free, no API key).
+ * Product search against the Open Food Facts search-a-licious API
+ * (docs: https://search.openfoodfacts.org/docs — free, no API key).
  * Used to look up nutrition values by product name while the user types.
+ * Results come back under `hits` as full product documents.
  */
-const OFF_URL = 'https://world.openfoodfacts.org/cgi/search.pl';
+const SEARCH_URL = 'https://search.openfoodfacts.org/search';
 
 interface OffNutriments {
   [key: string]: unknown;
 }
+interface OffFacetItem {
+  key: string;
+  name: string;
+}
 interface OffProduct {
   code: string;
   product_name?: string;
-  brands?: string;
-  quantity?: string;
+  /** Raw tag keys (e.g. `xx:nutella`), not display names. */
+  brands?: string | string[];
+  quantity?: string | null;
   nutriments?: OffNutriments;
 }
-interface OffSearchResponse {
-  code?: string;
-  count?: number;
-  products?: OffProduct[];
+interface SearchResponse {
+  hits?: OffProduct[];
+  facets?: {
+    [name: string]: { items?: OffFacetItem[] } | undefined;
+  };
 }
+
+/** `<lang>:<slug>` tag → its slug: the part after the first colon. */
+function stripTagPrefix(tag: string): string {
+  const colon = tag.indexOf(':');
+  return colon === -1 ? tag : tag.slice(colon + 1);
+}
+
+/**
+ * The API returns brands as tag keys (`<lang>:<slug>`, e.g. `xx:nutella`)
+ * while the legacy CGI returned resolved display strings. Requesting
+ * `facets=brands` makes the response carry the display form of each tag
+ * (`name`) — but for tags the taxonomy can't resolve, the API echoes the
+ * raw key back as the "name" (e.g. `xx:Steak 'N Shake`). So the prefix is
+ * always stripped from the final value: it is a no-op for resolved names
+ * (slugs contain no colon) and cleans up unresolved ones.
+ */
+function brandDisplay(tag: string, names: Map<string, string>): string {
+  return stripTagPrefix(names.get(tag) ?? tag);
+}
+
+/** Resolve a brands field (list or string of tag keys) to a display string. */
+const brandsOf = (
+  b: string | string[] | undefined,
+  names: Map<string, string>,
+): string | undefined => {
+  if (!b) return undefined;
+  const tags = Array.isArray(b) ? b : [b];
+  const s = tags.map((t) => brandDisplay(t, names)).join(', ');
+  return s === '' ? undefined : s;
+};
 
 export interface ProductHit {
   code: string;
@@ -62,14 +100,18 @@ function pickRaw(n: OffNutriments | undefined, suffix: string, names: string[]):
  * Pick a nutrient, preferring the per-100ml value for liquids and falling
  * back to per-100g when a product only has one set.
  */
-function pickWithFallback(n: OffNutriments | undefined, isLiquid: boolean, names: string[]): number {
+function pickWithFallback(
+  n: OffNutriments | undefined,
+  isLiquid: boolean,
+  names: string[],
+): number {
   const primary = isLiquid ? '100ml' : '100g';
   const v = pickRaw(n, primary, names);
   if (v !== null) return v;
   return pickRaw(n, primary === '100ml' ? '100g' : '100ml', names) ?? 0;
 }
 
-function mapProduct(p: OffProduct): ProductHit | null {
+function mapProduct(p: OffProduct, brandNames: Map<string, string>): ProductHit | null {
   if (!p.product_name || !p.nutriments) return null;
   const nut = p.nutriments;
 
@@ -85,7 +127,11 @@ function mapProduct(p: OffProduct): ProductHit | null {
   const kcal = kcalDirect > 0 ? kcalDirect : round1(kj / 4.184);
   const sugar = pickWithFallback(nut, isLiquid, ['sugars']);
   const salt = pickWithFallback(nut, isLiquid, ['salt']);
-  const satFat = pickWithFallback(nut, isLiquid, ['saturated-fat', 'saturated_fat', 'saturatedfat']);
+  const satFat = pickWithFallback(nut, isLiquid, [
+    'saturated-fat',
+    'saturated_fat',
+    'saturatedfat',
+  ]);
   const fiber = pickWithFallback(nut, isLiquid, ['fiber']);
 
   const values = [kcal, sugar, salt, satFat, fiber];
@@ -94,7 +140,7 @@ function mapProduct(p: OffProduct): ProductHit | null {
   return {
     code: p.code,
     name: p.product_name,
-    brands: p.brands || undefined,
+    brands: brandsOf(p.brands, brandNames),
     url: `https://world.openfoodfacts.org/product/${p.code}`,
     form: isLiquid ? 'liquid' : 'solid',
     n: {
@@ -112,22 +158,24 @@ export class NutritionApi {
   private http = inject(HttpClient);
 
   /**
-   * Search products by name. The community API rate-limits from time to
-   * time (HTTP 503), so retry once. Failures are left as errors so the
-   * scanner can show "unreachable" instead of "no matches"; local foods
-   * and manual entry still work without this call.
+   * Search products by name (full-text, via the `q` parameter). The API
+   * rate-limits from time to time (HTTP 503), so retry once. Failures are
+   * left as errors so the scanner can show "unreachable" instead of "no
+   * matches"; local foods and manual entry still work without this call.
    */
   search(query: string): Observable<ProductHit[]> {
-    const params = new HttpParams()
-      .set('search_terms', query)
-      .set('search_simple', '1')
-      .set('action', 'process')
-      .set('json', '1')
-      .set('page_size', '5')
-      .set('fields', 'code,product_name,brands,quantity,nutriments');
-    return this.http.get<OffSearchResponse>(OFF_URL, { params }).pipe(
+    const params = new HttpParams().set('q', query).set('page_size', '5').set('facets', 'brands'); // brings tag→display-name pairs in the same response
+    return this.http.get<SearchResponse>(SEARCH_URL, { params }).pipe(
       retry({ count: 1, delay: 800 }),
-      map((r) => (r.products ?? []).map(mapProduct).filter((h): h is ProductHit => h !== null)),
+      map((r) => {
+        const brandNames = new Map<string, string>();
+        for (const item of r.facets?.['brands']?.items ?? []) {
+          brandNames.set(item.key, item.name);
+        }
+        return (r.hits ?? [])
+          .map((p) => mapProduct(p, brandNames))
+          .filter((h): h is ProductHit => h !== null);
+      }),
     );
   }
 }

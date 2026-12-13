@@ -56,7 +56,7 @@ label-lens/
         ├── lib/            # THE ENGINE (framework-ish, mostly UI-independent)
         │   ├── i18n.ts      # I18nService + TPipe + Translations type + fill()
         │   ├── scanner.ts   # ScannerBus (Subject-based cross-view prefill)
-        │   ├── nutrition-api.ts # Open Food Facts search client
+        │   ├── nutrition-api.ts # search-a-licious API client (product search)
         │   ├── verdict.ts   # buildVerdict() + classify() — the scoring brain
         │   └── store.ts     # localStorage persistence for saved labels
         ├── data/
@@ -91,14 +91,14 @@ The app is a small pipeline: **inputs → thresholds → verdict → localized t
                       │   │   thresholds.ts: solid|liquid)  │
                       │   └─────────────────────────────────┘
    save() ──▶ store.saveLabel() ──▶ localStorage 'label-lens:saved'
-   NutritionApi.search(q) ──▶ Open Food Facts ──▶ ProductHit[]
+   NutritionApi.search(q) ──▶ search-a-licious API ──▶ ProductHit[]
 ```
 
 - **`I18nService`** (`lib/i18n.ts`) is the reactivity backbone. `lang` is a **signal**; `translations` is a **computed** over it; `TPipe` (`{{ 'scanner.hint' | t }}`) is a **non-pure pipe** that calls `t()`, which reads `lang()` so templates register a dependency. `fill(s, vars)` replaces `{name}`-style placeholders. The choice persists to `localStorage['label-lens:lang']` and auto-detects from `navigator.language` on first load.
 - **`buildVerdict(n, form, tr)`** (`lib/verdict.ts`) is the scoring brain. For each of kcal / sugar / salt / satFat it calls `classify(v, band)` against `THRESHOLDS[form]` ("lower is better" → ≤low is green, ≥high is red, else amber). **Fiber is inverted** (`goodWhenHigh=true`: more is better). Overall light = `score = reds*3 + ambers; ≥3 → red, >0 → amber, else green` (fiber never penalizes the overall, only adds a tip). It returns `Verdict { overall, headline, blurb, rows[], tips[] }` with all strings pulled from `tr`.
 - **`THRESHOLDS`** (`data/thresholds.ts`) holds the **EU nutrient-profiling** bands, **separate for `solid` vs `liquid`** (liquids have much lower kcal/sugar/salt/fiber bands; satFat is the same for both). This is the single source of truth for what is "good/bad".
 - **`ScannerBus`** (`lib/scanner.ts`) is a root `@Injectable` wrapping a `Subject<Prefill>`. **Foods** and **Saved** call `bus.send({...})` then route to `/scan`; **Label** applies `bus.last` on init and subscribes to `bus.changes$()`. This is the one deliberate **RxJS** usage — it is a fire-and-forget cross-view event, not view state.
-- **`NutritionApi`** (`lib/nutrition-api.ts`) queries Open Food Facts (`world.openfoodfacts.org/cgi/search.pl`, `search_simple=1`, `page_size=5`). It normalizes `nutriments` to a `Nutrients` object, **choosing per-100 ml vs per-100 g** (a product is a "liquid" if it has `_100ml` keys or its `quantity` matches a volume), converts kJ→kcal, rounds to 1 dp, **retries once on HTTP 503** (`retry({count:1})`) and degrades to `of([])` on any error so the app never breaks.
+- **`NutritionApi`** (`lib/nutrition-api.ts`) queries the Open Food Facts **search-a-licious** API (`https://search.openfoodfacts.org/search?q=…&page_size=5`; results under `hits[]`). It normalizes `nutriments` to a `Nutrients` object, **choosing per-100 ml vs per-100 g** (a product is a "liquid" if it has `_100ml` keys or its `quantity` matches a volume), converts kJ→kcal, resolves the API's brand **tag keys** (e.g. `xx:nutella`) to display names via the `brands` facet it requests alongside the search (fallback: slug without the language prefix), rounds to 1 dp, and **retries once on HTTP 503** (`retry({count:1})`) — failures propagate as errors so the scanner can tell "unreachable" from "empty"; local foods and manual entry keep working without it.
 - **`store.ts`** (`lib/store.ts`) is a plain module (not a service) of `localStorage` helpers for saved labels under key `label-lens:saved` (a JSON array). `saveLabel` de-dupes by `name`+`form` and unshifts.
 - **`data/foods.ts` & `data/myths.ts`** intentionally contain **only the data that is not translatable**: foods = `id, cat, form, n` (the numbers); myths = `id, tag`. **All human-facing text lives in the i18n dictionaries**, keyed by the same `id`. This split is deliberate — see the recipes.
 
@@ -173,7 +173,7 @@ Edit the bands in `src/app/data/thresholds.ts` (`THRESHOLDS[form]`). Remember th
 - **What a "good" value is** → `data/thresholds.ts` (`THRESHOLDS`).
 - **All translatable text** → `i18n/*.ts` (typed by `Translations` in `lib/i18n.ts`).
 - **Language switching + i18n runtime** → `lib/i18n.ts` (`I18nService`, `TPipe`, `fill`).
-- **Product name autocomplete / Open Food Facts** → `lib/nutrition-api.ts` + the search pipeline in `label/label.ts` (`updateSuggestions`).
+- **Product name autocomplete / search-a-licious API** → `lib/nutrition-api.ts` + the search pipeline in `label/label.ts` (`updateSuggestions`). Live API recon notes: `docs/search-a-licious-recon.md`.
 - **"Open in scanner" from Foods/Saved** → `lib/scanner.ts` (`ScannerBus`).
 - **Saving / persistence** → `lib/store.ts` (localStorage `label-lens:saved`); language key is `label-lens:lang`.
 - **Routes** → `app.routes.ts` (hash-based). **Providers** → `app.config.ts`. **App shell / nav** → `app.ts` + `app.html`.

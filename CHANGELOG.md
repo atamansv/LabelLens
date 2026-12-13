@@ -2,6 +2,24 @@
 
 All notable changes to **LabelLens** are documented in this file. The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **Migrated product search to the Open Food Facts [search-a-licious API](https://search.openfoodfacts.org/docs)**
+  (`lib/nutrition-api.ts`): now calls `https://search.openfoodfacts.org/search?q=…&page_size=5`
+  instead of the legacy `world.openfoodfacts.org/cgi/search.pl` CGI. Results are read from the new
+  `hits[]` envelope (was `products[]`). The new API returns `brands` as **tag keys** (e.g.
+  `xx:nutella`), so the client now requests `facets=brands` and resolves each tag to its display
+  name from the facet items (falling back to the slug with the language prefix stripped), keeping
+  the public `ProductHit` shape unchanged. No consumer code changed; the single retry on HTTP 503
+  and graceful degradation still apply. Migration notes:
+  `docs/search-a-licious-migration-plan.md` and `docs/search-a-licious-recon.md`.
+
+### Fixed
+- `label.spec.ts`: the "searches for suggestions" test advanced fake time by 300 ms while the
+  component debounces name input by 1000 ms, so it never saw the search request (pre-existing
+  failure since the debounce was slowed in b68ac93). It now advances past the real debounce.
+
 ## [0.1.0]
 
 Initial implementation of the LabelLens food-label analyzer.
