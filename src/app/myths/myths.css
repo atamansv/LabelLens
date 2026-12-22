@@ -1,4 +1,6 @@
-.hero { margin-bottom: 1rem; }
+.hero {
+  margin-bottom: 1rem;
+}
 
 .stack {
   display: flex;

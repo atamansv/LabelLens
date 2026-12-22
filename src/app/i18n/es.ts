@@ -29,8 +29,7 @@ export const es: Translations = {
     lblSalt: 'Sal (g)',
     lblSatFat: 'Grasa saturada (g)',
     lblFiber: 'Fibra (g)',
-    hint:
-      'La mayoría de los paneles nutricionales muestran valores por 100 g. Para bebidas, usa las cifras por 100 ml y elige «Bebida / líquido»: los umbrales se ajustan. Al elegir una sugerencia se rellenan los números automáticamente (puedes seguir ajustándolos).',
+    hint: 'La mayoría de los paneles nutricionales muestran valores por 100 g. Para bebidas, usa las cifras por 100 ml y elige «Bebida / líquido»: los umbrales se ajustan. Al elegir una sugerencia se rellenan los números automáticamente (puedes seguir ajustándolos).',
     btnVerdict: 'Quiero mi veredicto',
     btnSave: 'Guardar para después',
     btnReset: 'Limpiar el formulario',
@@ -39,7 +38,8 @@ export const es: Translations = {
     examplesIntro: '¿No tienes el envase a mano? Prueba uno famoso:',
     searching: 'Buscando en Open Food Facts…',
     noMatches: 'Sin coincidencias — introduce los valores manualmente.',
-    offUnreachable: 'No podemos contactar Open Food Facts ahora — introduce los valores manualmente.',
+    offUnreachable:
+      'No podemos contactar Open Food Facts ahora — introduce los valores manualmente.',
     sourceLocal: 'Valores de la lista integrada: medias típicas.',
     sourceOff: 'Valores tomados de Open Food Facts{brand}: compruébalo con la etiqueta.',
     sourceLink: 'Ver fuente ↗',
@@ -84,15 +84,20 @@ export const es: Translations = {
     blurbGreen: 'Los números se ven bien: puede formar parte habitual de tu plato.',
     blurbAmber:
       'No hay qué temer, pero no es un alimento «gratis». Las porciones importan, y sustituirlo de vez en cuando es un hábito saludable.',
-    blurbRed: 'Alto en {issues} {per}. Perfecto para días especiales: solo no dejes que se cuela en cada día.',
+    blurbRed:
+      'Alto en {issues} {per}. Perfecto para días especiales: solo no dejes que se cuela en cada día.',
     issueSugar: 'azúcar ({v} g)',
     issueSalt: 'sal ({v} g)',
     issueFat: 'grasa saturada ({v} g)',
     issueEnergy: 'energía ({v} kcal)',
-    tipSugar: 'Busca una versión con menos azúcar — o sustituye por una con más fibra (ver pestaña «Alimentos»).',
-    tipSalt: 'La mayoría de los productos tienen una versión «con sal reducida», a menudo igual de sabrosa.',
-    tipFat: 'Donde puedas, cambia la grasa saturada por insaturada (aceite de oliva, frutos secos, aguacate).',
-    tipFiber: 'Añade fibra en otras partes del día: cereales integrales, legumbres, verduras o fruta.',
+    tipSugar:
+      'Busca una versión con menos azúcar — o sustituye por una con más fibra (ver pestaña «Alimentos»).',
+    tipSalt:
+      'La mayoría de los productos tienen una versión «con sal reducida», a menudo igual de sabrosa.',
+    tipFat:
+      'Donde puedas, cambia la grasa saturada por insaturada (aceite de oliva, frutos secos, aguacate).',
+    tipFiber:
+      'Añade fibra en otras partes del día: cereales integrales, legumbres, verduras o fruta.',
   },
 
   foods: {
@@ -333,7 +338,8 @@ export const es: Translations = {
     savedOn: 'guardado {date}',
     openScanner: 'Abrir en el analizador',
     deleteBtn: 'Eliminar',
-    emptyText: 'Aún no hay nada guardado. Analiza una etiqueta, dale un nombre y pulsa «Guardar para después».',
+    emptyText:
+      'Aún no hay nada guardado. Analiza una etiqueta, dale un nombre y pulsa «Guardar para después».',
     emptyCta: 'Analiza tu primera etiqueta →',
   },
 

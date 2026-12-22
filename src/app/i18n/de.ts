@@ -29,8 +29,7 @@ export const de: Translations = {
     lblSalt: 'Salz (g)',
     lblSatFat: 'Gesättigte Fette (g)',
     lblFiber: 'Ballaststoffe (g)',
-    hint:
-      'Die meisten Nährwertangaben zeigen Werte pro 100 g. Bei Getränken nimm die Angaben pro 100 ml und wähle „Getränk / flüssig“ — die Schwellenwerte passen sich an. Ein gewählter Vorschlag füllt die Zahlen automatisch (du kannst sie danach noch anpassen).',
+    hint: 'Die meisten Nährwertangaben zeigen Werte pro 100 g. Bei Getränken nimm die Angaben pro 100 ml und wähle „Getränk / flüssig“ — die Schwellenwerte passen sich an. Ein gewählter Vorschlag füllt die Zahlen automatisch (du kannst sie danach noch anpassen).',
     btnVerdict: 'Mein Urteil holen',
     btnSave: 'Später speichern',
     btnReset: 'Formular zurücksetzen',
@@ -84,15 +83,19 @@ export const de: Translations = {
     blurbGreen: 'Die Zahlen sehen gut aus — das darf regelmäßig auf deinem Teller landen.',
     blurbAmber:
       'Kein Grund zur Sorge, aber es ist kein „kostenloses“ Essen. Portionen zählen, und gelegentlich etwas anderes zu wählen ist eine gesunde Gewohnheit.',
-    blurbRed: 'Hoch in {issues} {per}. Perfekt für besondere Tage — nur nicht jeden Tag einschleichen lassen.',
+    blurbRed:
+      'Hoch in {issues} {per}. Perfekt für besondere Tage — nur nicht jeden Tag einschleichen lassen.',
     issueSugar: 'Zucker ({v} g)',
     issueSalt: 'Salz ({v} g)',
     issueFat: 'gesättigte Fette ({v} g)',
     issueEnergy: 'Energie ({v} kcal)',
-    tipSugar: 'Such die zuckerärmere Variante — oder den Tausch mit mehr Ballast (siehe Reiter „Lebensmittel“).',
-    tipSalt: 'Die meisten Produkte gibt es in einer „salzreduzierten“ Version, oft genau so lecker.',
+    tipSugar:
+      'Such die zuckerärmere Variante — oder den Tausch mit mehr Ballast (siehe Reiter „Lebensmittel“).',
+    tipSalt:
+      'Die meisten Produkte gibt es in einer „salzreduzierten“ Version, oft genau so lecker.',
     tipFat: 'Wo du kannst, tausch gesättigte Fette gegen ungesättigte (Olivenöl, Nüsse, Avocado).',
-    tipFiber: 'Füge andernorts im Tag Ballaststoffe hinzu: Vollkorn, Hülsenfrüchte, Gemüse oder Obst.',
+    tipFiber:
+      'Füge andernorts im Tag Ballaststoffe hinzu: Vollkorn, Hülsenfrüchte, Gemüse oder Obst.',
   },
 
   foods: {
@@ -333,7 +336,8 @@ export const de: Translations = {
     savedOn: 'gespeichert {date}',
     openScanner: 'Im Scanner öffnen',
     deleteBtn: 'Löschen',
-    emptyText: 'Noch nichts gespeichert. Prüfe eine Etikette, gib ihr einen Namen und tippe auf „Später speichern“.',
+    emptyText:
+      'Noch nichts gespeichert. Prüfe eine Etikette, gib ihr einen Namen und tippe auf „Später speichern“.',
     emptyCta: 'Prüfe deine erste Etikette →',
   },
 

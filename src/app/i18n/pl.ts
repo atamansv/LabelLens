@@ -29,8 +29,7 @@ export const pl: Translations = {
     lblSalt: 'Sól (g)',
     lblSatFat: 'Tłuszcze nasycone (g)',
     lblFiber: 'Błonnik (g)',
-    hint:
-      'Większość etykiet pokazuje wartości na 100 g. W przypadku napojów użyj wartości na 100 ml i wybierz „Napoje / płynny” — progi się dostosują. Wybranie podpowiedzi automatycznie wypełnia pola (możesz je jeszcze skorygować).',
+    hint: 'Większość etykiet pokazuje wartości na 100 g. W przypadku napojów użyj wartości na 100 ml i wybierz „Napoje / płynny” — progi się dostosują. Wybranie podpowiedzi automatycznie wypełnia pola (możesz je jeszcze skorygować).',
     btnVerdict: 'Chcę werdykt',
     btnSave: 'Zapisz na później',
     btnReset: 'Wyczyść formularz',
@@ -84,15 +83,18 @@ export const pl: Translations = {
     blurbGreen: 'Wartości wyglądają dobrze — ten produkt może regularnie lądować na talerzu.',
     blurbAmber:
       'Nic strasznego, ale to nie jest „darmowe” jedzenie. Porcje mają znaczenie, a wymiana go na coś innego od czasu do czasu to zdrowy nawyk.',
-    blurbRed: 'Wysoka zawartość {issues} {per}. Idealne na specjalne okazje — tylko niech nie wkrada się na każdy dzień.',
+    blurbRed:
+      'Wysoka zawartość {issues} {per}. Idealne na specjalne okazje — tylko niech nie wkrada się na każdy dzień.',
     issueSugar: 'cukier ({v} g)',
     issueSalt: 'sól ({v} g)',
     issueFat: 'tłuszcze nasycone ({v} g)',
     issueEnergy: 'energia ({v} kcal)',
-    tipSugar: 'Szukaj wersji z mniejszą ilością cukru — albo zamień na produkt z więcej błonnika (zobacz zakładkę „Produkty”).',
+    tipSugar:
+      'Szukaj wersji z mniejszą ilością cukru — albo zamień na produkt z więcej błonnika (zobacz zakładkę „Produkty”).',
     tipSalt: 'Wiele produktów ma wersję „z obniżoną solą”, często równie smaczną.',
     tipFat: 'Gdzie się da, zamień tłuszcze nasycone na nienasycone (oliwa, orzechy, awokado).',
-    tipFiber: 'Dodaj błonnik w innym momencie dnia: produkty pełnoziarniste, rośliny strączkowe, warzywa lub owoce.',
+    tipFiber:
+      'Dodaj błonnik w innym momencie dnia: produkty pełnoziarniste, rośliny strączkowe, warzywa lub owoce.',
   },
 
   foods: {
@@ -333,7 +335,8 @@ export const pl: Translations = {
     savedOn: 'zapisano {date}',
     openScanner: 'Otwórz w skanerze',
     deleteBtn: 'Usuń',
-    emptyText: 'Jeszcze nic nie zapisano. Sprawdź etykietę, nadaj jej nazwę i naciśnij „Zapisz na później”.',
+    emptyText:
+      'Jeszcze nic nie zapisano. Sprawdź etykietę, nadaj jej nazwę i naciśnij „Zapisz na później”.',
     emptyCta: 'Sprawdź pierwszą etykietę →',
   },
 

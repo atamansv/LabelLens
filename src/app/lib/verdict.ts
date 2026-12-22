@@ -21,7 +21,11 @@ export interface Verdict {
  * at-or-below `low` is green and at-or-above `high` is red. For fiber the
  * direction is reversed (more is better).
  */
-export function classify(v: number, th: { low: number; high: number }, goodWhenHigh = false): Light {
+export function classify(
+  v: number,
+  th: { low: number; high: number },
+  goodWhenHigh = false,
+): Light {
   if (goodWhenHigh) {
     if (v >= th.high) return 'green';
     if (v <= th.low) return 'red';
@@ -64,7 +68,8 @@ export function buildVerdict(n: Nutrients, form: FoodForm, tr: Translations): Ve
       label: v.lblSugar,
       value: fill(v.valSugar, { v: fmt(n.sugar), u: v.unitG, per, tsp: tsp(n.sugar) }),
       light: sugarLight,
-      line: sugarLight === 'green' ? v.sugarGreen : sugarLight === 'amber' ? v.sugarAmber : v.sugarRed,
+      line:
+        sugarLight === 'green' ? v.sugarGreen : sugarLight === 'amber' ? v.sugarAmber : v.sugarRed,
     },
     {
       label: v.lblSalt,
@@ -82,7 +87,8 @@ export function buildVerdict(n: Nutrients, form: FoodForm, tr: Translations): Ve
       label: v.lblFiber,
       value: fill(v.valFiber, { v: fmt(fiber), u: v.unitG, per }),
       light: fiberLight,
-      line: fiberLight === 'green' ? v.fiberGreen : fiberLight === 'amber' ? v.fiberAmber : v.fiberRed,
+      line:
+        fiberLight === 'green' ? v.fiberGreen : fiberLight === 'amber' ? v.fiberAmber : v.fiberRed,
     },
   ];
 

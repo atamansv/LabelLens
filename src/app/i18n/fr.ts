@@ -29,8 +29,7 @@ export const fr: Translations = {
     lblSalt: 'Sel (g)',
     lblSatFat: 'Lipides saturés (g)',
     lblFiber: 'Fibres (g)',
-    hint:
-      'La plupart des étiquettes indiquent les valeurs par 100 g. Pour les boissons, utilisez les chiffres par 100 ml et choisissez « Boisson / liquide » : les seuils s’adaptent. Choisir une suggestion remplit les nombres automatiquement (vous pouvez encore les ajuster).',
+    hint: 'La plupart des étiquettes indiquent les valeurs par 100 g. Pour les boissons, utilisez les chiffres par 100 ml et choisissez « Boisson / liquide » : les seuils s’adaptent. Choisir une suggestion remplit les nombres automatiquement (vous pouvez encore les ajuster).',
     btnVerdict: 'J’obtiens mon verdict',
     btnSave: 'Enregistrer pour plus tard',
     btnReset: 'Réinitialiser le formulaire',
@@ -39,7 +38,8 @@ export const fr: Translations = {
     examplesIntro: 'Pas d’emballage sous la main ? Essayez un produit connu :',
     searching: 'Recherche dans Open Food Facts…',
     noMatches: 'Aucun résultat — saisissez les valeurs manuellement.',
-    offUnreachable: 'Impossible de joindre Open Food Facts pour l’instant — saisissez les valeurs manuellement.',
+    offUnreachable:
+      'Impossible de joindre Open Food Facts pour l’instant — saisissez les valeurs manuellement.',
     sourceLocal: 'Valeurs de la liste intégrée — moyennes typiques.',
     sourceOff: 'Valeurs issues d’Open Food Facts{brand} — vérifiez avec l’étiquette.',
     sourceLink: 'Voir la source ↗',
@@ -81,18 +81,23 @@ export const fr: Translations = {
     headGreen: 'Un bon choix',
     headAmber: 'Un choix correct, avec modération',
     headRed: 'Un plaisir, pas une base',
-    blurbGreen: 'Les chiffres sont bons — cet aliment peut faire partie régulière de votre assiette.',
+    blurbGreen:
+      'Les chiffres sont bons — cet aliment peut faire partie régulière de votre assiette.',
     blurbAmber:
       'Rien de terrible, mais ce n’est pas un aliment « gratuit ». Les portions comptent, et le remplacer de temps en temps est un bon réflexe.',
-    blurbRed: 'Riche en {issues} {per}. Parfait pour les jours spéciaux — sans le laisser s’inviter tous les jours.',
+    blurbRed:
+      'Riche en {issues} {per}. Parfait pour les jours spéciaux — sans le laisser s’inviter tous les jours.',
     issueSugar: 'sucre ({v} g)',
     issueSalt: 'sel ({v} g)',
     issueFat: 'lipides saturés ({v} g)',
     issueEnergy: 'énergie ({v} kcal)',
-    tipSugar: 'Cherchez une version moins sucrée — ou remplacez par un aliment plus riche en fibres (voir l’onglet « Aliments »).',
+    tipSugar:
+      'Cherchez une version moins sucrée — ou remplacez par un aliment plus riche en fibres (voir l’onglet « Aliments »).',
     tipSalt: 'La plupart des produits ont une version « sel réduit », souvent tout aussi bonne.',
-    tipFat: 'Quand c’est possible, échangez les lipides saturés contre des insaturés (huile d’olive, noix, avocat).',
-    tipFiber: 'Ajoutez des fibres ailleurs dans la journée : céréales complètes, légumineuses, légumes ou fruits.',
+    tipFat:
+      'Quand c’est possible, échangez les lipides saturés contre des insaturés (huile d’olive, noix, avocat).',
+    tipFiber:
+      'Ajoutez des fibres ailleurs dans la journée : céréales complètes, légumineuses, légumes ou fruits.',
   },
 
   foods: {
@@ -333,7 +338,8 @@ export const fr: Translations = {
     savedOn: 'enregistré {date}',
     openScanner: 'Ouvrir dans l’analyseur',
     deleteBtn: 'Supprimer',
-    emptyText: 'Rien d’enregistré pour l’instant. Analysez une étiquette, donnez-lui un nom, puis appuyez sur « Enregistrer pour plus tard ».',
+    emptyText:
+      'Rien d’enregistré pour l’instant. Analysez une étiquette, donnez-lui un nom, puis appuyez sur « Enregistrer pour plus tard ».',
     emptyCta: 'Analysez votre première étiquette →',
   },
 

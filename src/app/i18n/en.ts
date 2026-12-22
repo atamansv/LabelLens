@@ -29,8 +29,7 @@ export const en: Translations = {
     lblSalt: 'Salt (g)',
     lblSatFat: 'Saturated fat (g)',
     lblFiber: 'Fiber (g)',
-    hint:
-      'Most nutrition panels show values per 100 g. For drinks, use the per-100-ml figures and pick “Drink / liquid” — the thresholds adjust. Picking a suggestion fills the numbers automatically (you can still tweak them).',
+    hint: 'Most nutrition panels show values per 100 g. For drinks, use the per-100-ml figures and pick “Drink / liquid” — the thresholds adjust. Picking a suggestion fills the numbers automatically (you can still tweak them).',
     btnVerdict: 'Get my verdict',
     btnSave: 'Save for later',
     btnReset: 'Reset form',
@@ -116,7 +115,7 @@ export const en: Translations = {
       protein: 'Protein',
     },
     items: {
-      'ketchup': {
+      ketchup: {
         name: 'Ketchup',
         note: 'The famous sweet-salty dipper.',
         tip: 'A squeeze is fine; a bottle over the chips is where it goes wrong. Tomato paste + a splash of vinegar + spices makes a lower-sugar version at home.',
@@ -126,7 +125,7 @@ export const en: Translations = {
         note: 'All the sugar, most of the fiber missing.',
         tip: 'Most days, eat the orange: same vitamins, and the fiber slows the sugar down.',
       },
-      'cola': {
+      cola: {
         name: 'Cola',
         note: 'Pure sugar water with a fizz.',
         tip: 'Sparkling water + a wedge of lime keeps the ritual and drops the sugar to zero.',
@@ -181,12 +180,12 @@ export const en: Translations = {
         note: 'A protein champion for snacking.',
         tip: 'Bowl it with fruit instead of spooning a sugary “flavored” tub over the top.',
       },
-      'eggs': {
+      eggs: {
         name: 'Eggs (boiled)',
         note: 'Cheap, complete protein with modest saturated fat.',
         tip: 'For most people, one or two a day fits fine — the whole day’s pattern matters more.',
       },
-      'butter': {
+      butter: {
         name: 'Butter',
         note: 'A flavor bomb, very energy-dense.',
         tip: 'Keep it for the taste you love, but a teaspoon is a habit and a tablespoon is a feast. Use olive oil for cooking.',
@@ -206,7 +205,7 @@ export const en: Translations = {
         note: 'The seasoning packet does a lot of work.',
         tip: 'Use half the seasoning + a handful of vegetables. Comfort stays, the salt crashes.',
       },
-      'honey': {
+      honey: {
         name: 'Honey',
         note: 'Still sugar, with a lovely story.',
         tip: 'Use less sweetener overall, or fruit for sweetness — your palate adapts in two or three weeks.',
@@ -216,47 +215,47 @@ export const en: Translations = {
         note: 'Protein + fiber, but very dense by the spoon.',
         tip: 'The natural kind (peanuts + salt only) is much sweeter on the numbers — use it by the spoon, with fruit or veg.',
       },
-      'hummus': {
+      hummus: {
         name: 'Hummus',
         note: 'A good dip base, especially with vegetables.',
         tip: 'If the serving feels heavy, thin it with water — not oil.',
       },
-      'apple': {
+      apple: {
         name: 'Apple',
         note: 'Fruit sugar, slowed down by fiber.',
         tip: 'A whole apple beats a glass of apple juice every time.',
       },
-      'banana': {
+      banana: {
         name: 'Banana',
         note: 'Fast energy in a peel.',
         tip: 'Great fuel around workouts — the carbs are a feature, not a bug.',
       },
-      'tomato': {
+      tomato: {
         name: 'Tomato',
         note: 'A pantry hero: salads, sauces, soups.',
         tip: 'A spoon of olive oil helps the tomato’s flavors absorb.',
       },
-      'avocado': {
+      avocado: {
         name: 'Avocado',
         note: 'High in fat, mostly the healthy unsaturated kind.',
         tip: 'Half an avocado a day is a sensible target.',
       },
-      'broccoli': {
+      broccoli: {
         name: 'Broccoli',
         note: 'Almost all upside.',
         tip: 'Steam 4–5 minutes instead of boiling — keeps the color, texture and most vitamins.',
       },
-      'chicken': {
+      chicken: {
         name: 'Chicken breast (grilled)',
         note: 'Lean protein, almost no sugar.',
         tip: 'Grill or bake with herbs — flavor that adds no sugar or salt.',
       },
-      'tuna': {
+      tuna: {
         name: 'Tuna (canned in water)',
         note: 'Shelf-stable protein with little to worry about.',
         tip: 'Pick “in water” over “in oil” to cut the energy; the protein stays the same.',
       },
-      'lentils': {
+      lentils: {
         name: 'Lentils (cooked)',
         note: 'Cheap, shelf-stable protein + fiber.',
         tip: 'Cook a pot once, eat for two meals.',

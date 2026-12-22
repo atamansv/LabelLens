@@ -32,7 +32,9 @@
   font-size: 1.15rem;
   letter-spacing: -0.02em;
 }
-.logo-icon { font-size: 1.1rem; }
+.logo-icon {
+  font-size: 1.1rem;
+}
 .logo-tag {
   color: var(--muted);
   font-weight: 500;
@@ -62,7 +64,9 @@
   align-items: center;
   gap: 0.4rem;
 }
-.lang-switch .lang-icon { font-size: 0.95rem; }
+.lang-switch .lang-icon {
+  font-size: 0.95rem;
+}
 .lang-switch select {
   appearance: none;
   -webkit-appearance: none;
@@ -122,16 +126,29 @@
   font-weight: 600;
   padding: 0.55rem 0 0.5rem;
 }
-.bottomnav a .ic { font-size: 1.3rem; line-height: 1; }
-.bottomnav a.on { color: var(--accent); }
+.bottomnav a .ic {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.bottomnav a.on {
+  color: var(--accent);
+}
 
 @media (max-width: 759px) {
-  .content { padding-bottom: 4.5rem; }
+  .content {
+    padding-bottom: 4.5rem;
+  }
   /* The tabs are hidden on mobile, so the switcher takes the right edge. */
-  .lang-switch { margin-left: auto; }
+  .lang-switch {
+    margin-left: auto;
+  }
 }
 
 @media (min-width: 760px) {
-  .tabs { display: flex; }
-  .bottomnav { display: none; }
+  .tabs {
+    display: flex;
+  }
+  .bottomnav {
+    display: none;
+  }
 }

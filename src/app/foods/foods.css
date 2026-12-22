@@ -1,4 +1,6 @@
-.hero { margin-bottom: 1rem; }
+.hero {
+  margin-bottom: 1rem;
+}
 
 .tools {
   display: flex;
@@ -6,8 +8,13 @@
   margin-bottom: 1rem;
   flex-wrap: wrap;
 }
-.tools input { flex: 1; min-width: 180px; }
-.tools select { width: auto; }
+.tools input {
+  flex: 1;
+  min-width: 180px;
+}
+.tools select {
+  width: auto;
+}
 
 .grid {
   display: grid;
@@ -26,7 +33,9 @@
   align-items: flex-start;
   gap: 0.5rem;
 }
-.fcard h3 { margin: 0; }
+.fcard h3 {
+  margin: 0;
+}
 .cat {
   color: var(--muted);
   font-size: 0.75rem;
@@ -35,7 +44,10 @@
   letter-spacing: 0.05em;
 }
 
-.dots { display: flex; gap: 0.3rem; }
+.dots {
+  display: flex;
+  gap: 0.3rem;
+}
 
 .fnote {
   margin: 0;

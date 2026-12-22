@@ -24,7 +24,9 @@
   gap: 0.7rem;
   flex-wrap: wrap;
 }
-.sname { font-weight: 700; }
+.sname {
+  font-weight: 700;
+}
 .smeta {
   color: var(--muted);
   font-size: 0.85rem;
