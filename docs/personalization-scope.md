@@ -1,12 +1,12 @@
 # Personalization — Feature Scope (v1)
 
-Status: **Scoped / not implemented**
-Owner: _TBD_ · Last updated: 2026-11-17
+Status: **Scoped / not implemented — roadmap only. No personalization code exists yet.**
+Owner: Serhii Atamaniuk · Last updated: 2026-12-22
 
 This document scopes the **Personalization** feature for LabelLens: a user profile (goal + daily
 budgets + serving size) that personalizes the *context* of a nutrition verdict **without** changing
 the objective traffic-light classification. It is the first premium-leaning feature and the
-foundation for the monetization strategy (see `../` README + the monetization plan).
+foundation for a possible premium layer. No monetization plan is published with this scope; the product principles (deterministic scoring, offline-first, no backend) still apply.
 
 ---
 

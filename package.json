@@ -1,14 +1,38 @@
 {
   "name": "label-lens",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Plain-language verdicts for food nutrition labels — an Angular 22, zoneless, signals-first web app in 6 languages. Offline-first; optional Open Food Facts product search.",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atamansv/LabelLens.git"
+  },
+  "homepage": "https://atamansv.github.io/LabelLens/",
+  "keywords": [
+    "angular",
+    "angular-22",
+    "typescript",
+    "signals",
+    "zoneless",
+    "i18n",
+    "open-food-facts",
+    "nutrition",
+    "ai-assisted-development"
+  ],
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:pages": "ng build --base-href /LabelLens/",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "format": "prettier --write 'src/**/*.{ts,html,css}' 'README.md' 'AGENTS.md' 'CONTRIBUTING.md' 'CHANGELOG.md' 'package.json'",
+    "format:check": "prettier --check 'src/**/*.{ts,html,css}' 'README.md' 'AGENTS.md' 'CONTRIBUTING.md' 'CHANGELOG.md' 'package.json'"
   },
-  "private": true,
   "packageManager": "npm@11.19.1",
   "dependencies": {
     "@angular/common": "^22.3.3",

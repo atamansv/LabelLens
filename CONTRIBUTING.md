@@ -1,179 +1,107 @@
 # Contributing to LabelLens
 
-Thank you for your interest in contributing to LabelLens! This document provides guidelines and best practices for contributing to the project.
+Thank you for your interest in contributing! This is a small, static, offline-first Angular app — no backend, no secrets, no deployment pipeline to worry about. The main things to respect are the architecture conventions and the six-language i18n contract (see [AGENTS.md](AGENTS.md)).
 
-## 📝 Code of Conduct
+## Code of Conduct
 
-Please note that this project follows the [Contributor Covenant](https://www.contributor-covenant.org/) Code of Conduct. By participating, you are expected to uphold this code.
+This project follows the [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant v2.1). By participating, you agree to uphold it.
 
-## 🤔 How Can I Contribute?
+## How can I contribute?
 
-### Reporting Bugs
+### Reporting bugs
 
-1. **Search existing issues** to check if the bug has already been reported
-2. **Create a new issue** with:
-   - Clear, descriptive title
-   - Steps to reproduce the bug
-   - Expected vs actual behavior
-   - Screenshots or error messages (if applicable)
-   - Environment information (OS, browser, Node.js version)
+Search existing issues first. Then open an issue with a clear title, steps to reproduce, expected vs actual behaviour, and your environment (OS, browser, Node.js version). Note whether the bug involves the Open Food Facts search or happens fully offline.
 
-### Suggesting Features
+### Suggesting features
 
-1. **Search existing issues** for similar feature requests
-2. **Create a new issue** with:
-   - Clear description of the proposed feature
-   - Use cases and benefits
-   - Any implementation ideas you have
+Open an issue with the problem you're trying to solve and a concrete proposal. Keep the project principles in mind: deterministic verdicts (no LLM in the scoring path), offline-first, no backend, six languages.
 
-### Submitting Pull Requests
+### Submitting pull requests
 
-1. **Fork the repository** and create your branch from `main`
-2. **Follow the development guidelines** below
-3. **Write tests** for your changes
-4. **Update documentation** if needed
-5. **Submit your PR** with a clear description
+1. Fork the repository and create a branch from `main`.
+2. Follow the development setup and guidelines below.
+3. Add or update tests for behaviour changes.
+4. Update `AGENTS.md` / `CHANGELOG.md` if architecture or behaviour changed.
+5. Open a PR using the template — CI (format, build, test) must pass.
 
-## 🛠️ Development Setup
+## Development setup
 
 ### Prerequisites
-- Node.js 18+
-- npm 9+
-- Angular CLI 22.1.8
+
+- Node.js `^22.22.3`, `^24.15.0`, or `>=26.0.0` (see `engines` in `package.json`)
+- `packageManager` is pinned to `npm@11.19.1`
 
 ### Installation
+
 ```bash
-git clone https://github.com/yourusername/label-lens.git
-cd label-lens
-npm install
+git clone https://github.com/atamansv/LabelLens.git
+cd LabelLens
+npm ci
 ```
 
-### Running the Application
+### Running the application
+
 ```bash
-ng serve
+npm start
 ```
 
-Visit `http://localhost:4200/` to see your changes.
+Visit `http://localhost:4200/`. Routing is hash-based (`/#/foods`, etc.).
 
-## 📋 Development Guidelines
+## Development guidelines
 
-### Code Style
-- Follow **Angular style guide** ([official guide](https://angular.io/guide/styleguide))
-- Use **TypeScript strict mode** (`strict: true`)
-- Follow **Prettier** formatting (configured in `.prettierrc`)
+### Code style
 
-### Component Structure
-```typescript
-// Recommended component structure
-@Component({
-  selector: 'app-component-name',
-  templateUrl: './component-name.component.html',
-  styleUrls: ['./component-name.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
-})
-export class ComponentNameComponent {
-  // Minimal public properties
-  // Private state with _prefix
-  private _data: DataType;
-  
-  constructor(private dataService: DataService) {}
-  
-  // Public methods first
-  public action(): void {
-    this._internalMethod();
-  }
-  
-  // Private methods after
-  private _internalMethod(): void {
-    // Implementation
-  }
-}
-```
-
-### Service Patterns
-- Use **dependency injection** for services
-- Implement **interfaces** for service contracts
-- Follow **single responsibility principle**
-
-### State Management
-- Use **RxJS** for asynchronous operations
-- Implement **smart/dumb component pattern**
-- Consider **NgRx** for complex state management
+- Follow the conventions in [AGENTS.md](AGENTS.md) — it is the source of truth, not the generic Angular styleguide alone.
+- **Standalone components only**, flat file naming: `label.ts/.html/.css` (not `*.component.ts`), `templateUrl` / `styleUrl` (singular).
+- **No `ChangeDetectionStrategy`** — Angular 22 defaults to OnPush + zoneless. Keep reactive state in signals; plain mutable fields read by templates will not re-render.
+- **TypeScript `strict: true`** is enabled.
+- **Prettier** (`printWidth: 100`, single quotes) is the source of truth — run `npm run format`, never hand-align.
+- **RxJS sparingly**: search debounce and the HTTP call only. Signals for state.
+- **i18n**: every user-facing string goes into all six dictionaries (`src/app/i18n/*.ts`), typed by the `Translations` interface in `src/app/lib/i18n.ts`. A missing key is a compile error — that's intentional.
+- **The verdict is deterministic.** Scoring changes go through `src/app/data/thresholds.ts` and `src/app/lib/verdict.ts` only, with specs in `verdict.spec.ts`.
 
 ### Testing
-```bash
-# Run unit tests
-ng test
 
-# Run specific test file
-ng test --include='**/component.spec.ts'
+```bash
+npm test                                    # all specs
+npm test -- --include='**/verdict.spec.ts'  # a single file
 ```
+
+There is no e2e runner. Always check the affected views in a real browser before opening a PR — zoneless mode has no change-detection safety net.
 
 ### Building
+
 ```bash
-# Development build
-ng build
-
-# Production build
-ng build --configuration production
+npm run build        # production build → dist/
+npm run build:pages  # same, with --base-href /LabelLens/ (GitHub Pages)
 ```
 
-## 📝 Documentation
+## Documentation
 
-### Updating Documentation
-- Update **README.md** for major changes
-- Add entries to **CHANGELOG.md**
-- Document new features in **AGENTS.md**
+Update `README.md` for major changes, `CHANGELOG.md` under `[Unreleased]`, and `AGENTS.md` whenever architecture or a change recipe changes. Docs that contradict the code are bugs.
 
-### Commit Messages
-Follow the [Conventional Commits](https://www.conventionalcommits.org/) format:
-- `feat:` for new features
-- `fix:` for bug fixes
-- `docs:` for documentation changes
-- `style:` for code formatting
-- `refactor:` for code refactoring
-- `test:` for test additions
+## Commit messages
 
-## 🔍 Code Review Process
+Follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`. Write the _why_ in the body when the change is non-obvious.
 
-1. **Self-review** your code before submitting
-2. **Address feedback** promptly and thoroughly
-3. **Be open to suggestions** and improvements
-4. **Test your changes** thoroughly before final review
-
-## 📊 Project Structure
+## Project structure
 
 ```
-label-lens/
+LabelLens/
 ├── src/
 │   ├── app/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── data/            # Data services and models
-│   │   ├── foods/           # Food-related functionality
-│   │   ├── i18n/            # Internationalization
-│   │   ├── label/           # Core labeling logic
-│   │   ├── lib/             # Utility libraries
-│   │   ├── myths/           # Myth-related content
-│   │   └── saved/           # State management
-├── .angular/
-├── dist/
-└── ...
+│   │   ├── label/    # Scanner view (Signal Forms) + VerdictCard
+│   │   ├── foods/    # Food database view
+│   │   ├── myths/    # Myth vs fact view
+│   │   ├── saved/    # Saved labels view
+│   │   ├── lib/      # Engine: i18n, scanner, nutrition-api, verdict, store
+│   │   ├── data/     # thresholds, foods (numbers), myths (ids)
+│   │   └── i18n/     # en/uk/es/fr/de/pl dictionaries
+│   └── index.html, main.ts, styles.css
+├── docs/             # Design docs (incl. AI-WORKFLOW.md)
+└── .github/workflows/# CI + GitHub Pages deploy
 ```
 
-## 📞 Communication
+## License
 
-- **GitHub Issues**: For bug reports and feature requests
-- **Discussions**: For general questions and ideas
-- **Slack/Discord**: For real-time communication (if available)
-
-## 🎯 Getting Started with Your First Contribution
-
-1. **Find a good first issue** (labeled "good first issue")
-2. **Comment on the issue** to indicate you're working on it
-3. **Follow the development setup** above
-4. **Implement your solution** following the guidelines
-5. **Submit a PR** with clear description
-
-## 📜 License
-
-By contributing to LabelLens, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
